@@ -8,4 +8,7 @@
 - ADR-006 Proposed: Prometheus for bounded aggregate metrics; detailed events in files, optional Elastic.
 - ADR-007 Proposed: local source on G:, bulk data on H:; verify runtime mounts before deployment.
 
+- ADR-008 Accepted: adopt OSIRIS (Observational System for Indexed Reconstruction of Internet Sessions) as the PCAP appliance identity. Preserve existing deployment and evidence identifiers until a separate migration is validated.
+- ADR-009 Proposed: use versioned temporal anchors and evidence bundles for optional TMI enrichment; no Docker socket or mandatory TMI runtime dependency.
+
 Accepted means explicitly agreed in conversation; proposed decisions require review.

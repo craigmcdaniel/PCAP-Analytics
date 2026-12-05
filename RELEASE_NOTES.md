@@ -1,4 +1,12 @@
-# THOTH Weather Release Notes
+# OSIRIS research checkpoints and inherited release notes
+
+## 2026-12-05 — OSIRIS identity
+
+Project branding adopted; no new binary release, runtime namespace migration or installer validation claimed. See [identity decision](docs/OSIRIS-IDENTITY.md).
+
+## Inherited THOTH Weather release history
+
+The versioned entries below belong to the upstream weather appliance, not to an OSIRIS release.
 
 ## 0.2.4
 

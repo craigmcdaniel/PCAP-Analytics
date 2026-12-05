@@ -1,4 +1,8 @@
-# THOTH — PCAP Analytics
+# OSIRIS — PCAP Analytics
+
+**Observational System for Indexed Reconstruction of Internet Sessions.**
+
+Formerly THOTH PCAP Analytics; derived from THOTH Weather.
 
 **Persistent evidence. Ephemeral infrastructure. On-demand intelligence.**
 
@@ -10,15 +14,15 @@ What if enterprise-style network analytics were accessible without an enterprise
 
 What if an individual could spin up an analytical environment in seconds, investigate network activity, preserve the evidence, and release the computational resources when finished — without a dedicated operations team?
 
-THOTH explores that proposition through containerized processing, destination-independent datasets and multi-resolution investigation with original packet-level traceability.
+OSIRIS explores that proposition through containerized processing, destination-independent datasets and multi-resolution investigation with original packet-level traceability.
 
-## The THOTH philosophy
+## The OSIRIS philosophy
 
 **Instantiate → Ingest → Investigate → Preserve → Terminate → Reconstitute**
 
 The infrastructure should be disposable. The evidence should not be.
 
-THOTH transforms offline packet captures into structured, correlated analytical datasets. Explore activity at capture, second, HTTP transaction and frame resolution, then return to Wireshark to examine the original evidence. The analytical engine is independent of its visualization and storage consumers. Raw captures stay local.
+OSIRIS transforms offline packet captures into structured, correlated analytical datasets. Explore activity at capture, second, HTTP transaction and frame resolution, then return to Wireshark to examine the original evidence. The analytical engine is independent of its visualization and storage consumers. Raw captures stay local.
 
 Deterministic exports, repeatable indexing and original frame provenance have been empirically validated. Startup and shutdown in seconds, portable deployment and complete investigation restoration are design goals awaiting lifecycle benchmarks.
 
@@ -54,7 +58,7 @@ frame.number == 17168 || frame.number == 17171
 
 ![Wireshark verification of original request and response frames](docs/screenshots/08-wireshark-verification.png)
 
-The original frame timestamps differ by **12.017 ms**, matching THOTH. The screenshot is cropped and local network identifiers are redacted; packet payloads are not published.
+The original frame timestamps differ by **12.017 ms**, matching OSIRIS. The screenshot is cropped and local network identifiers are redacted; packet payloads are not published.
 
 ### Frame-level investigation
 
@@ -72,7 +76,7 @@ Grafana and Prometheus monitor processor availability, ingestion jobs, processin
 
 The reference deployment runs four core services under Docker Compose: the processor, DuckDB historical API, Prometheus and Grafana. Elasticsearch and Kibana provide an optional extended investigative layer.
 
-![Docker Desktop lifecycle controls for the THOTH core stack](docs/screenshots/deployment/01-docker-desktop-lifecycle.png)
+![Docker Desktop lifecycle controls for the OSIRIS core stack (original THOTH PCAP runtime identifiers)](docs/screenshots/deployment/01-docker-desktop-lifecycle.png)
 
 Docker Desktop provides start, stop and rebuild controls. Capture data and normalized outputs live outside the containers; complete teardown and restoration still require a reproducibility test.
 
@@ -84,7 +88,7 @@ Docker Desktop provides start, stop and rebuild controls. Capture data and norma
 PCAP / PCAPNG
     |
     v
-TShark + THOTH processor
+TShark + OSIRIS processor
     |
     +-- normalized packet JSONL
     +-- one-second aggregates
@@ -100,6 +104,10 @@ Processor metrics --> Prometheus --> Grafana
 ```
 
 The structured outputs do not require Elasticsearch or Grafana to be running. The existing processor uses a local HTTP ingestion endpoint; a standalone command-line entry point and portable offline HTML report are proposed, not yet implemented.
+
+## Relationship to temporal evidence acquisition
+
+OSIRIS owns packet ingestion, normalization and packet-to-frame reconstruction. TMI (Temporal Memory Index) is a separate research appliance for optional acquisition of temporally related evidence from other sources. Forward and reverse discovery are proposed, not implemented OSIRIS integrations. OSIRIS does not require TMI or a live observability backend to process captures. A future integration should exchange versioned anchor and evidence manifests rather than grant OSIRIS access to the Docker socket.
 
 ## Empirical validation
 
@@ -133,11 +141,17 @@ Local development source: `G:\Projects\PCAP-Analytics`; bulk storage: `H:\PCAP-A
 
 > The human asked for packet analytics. The AI was given a terminal. Things escalated. Human supervision remains enabled.
 
-THOTH is also an experiment in human-directed, AI-assisted software engineering. According to the project author, all application coding was performed through Remote Desktop Commander, with ChatGPT assisting remotely across the development environment. The manual execution exception was Elasticsearch/Kibana Dev Tools Console configuration, where the author submitted requests supplied by the assistant because authenticated remote console automation had not yet been established. Human direction, visual inspection and acceptance decisions remained integral to development.
+OSIRIS is also an experiment in human-directed, AI-assisted software engineering. According to the project author, all application coding was performed through Remote Desktop Commander, with ChatGPT assisting remotely across the development environment. The manual execution exception was Elasticsearch/Kibana Dev Tools Console configuration, where the author submitted requests supplied by the assistant because authenticated remote console automation had not yet been established. Human direction, visual inspection and acceptance decisions remained integral to development.
 
-The Rememory Protocol methodology uses Git as the authoritative engineering record, persistent research artifacts, empirical validation, cross-session handoffs and evidence reconciliation before work resumes. DERP is a development methodology, not a THOTH runtime dependency.
+The Rememory Protocol methodology uses Git as the authoritative engineering record, persistent research artifacts, empirical validation, cross-session handoffs and evidence reconciliation before work resumes. DERP is a development methodology, not an OSIRIS runtime dependency.
+
+## Naming and compatibility
+
+OSIRIS is the project identity adopted on December 5, 2026. Existing Compose project and image names, dashboard UIDs, datasource UIDs, metric names, Elasticsearch indices, local storage paths and historical screenshots retain their original identifiers. This avoids accidental deployment duplication, orphaned volumes or broken evidence links. The GitHub repository path and branch are unchanged in this checkpoint. The inherited weather installer and release version are historical migration inputs, not an OSIRIS release.
 
 ## Technical documentation
+
+- [OSIRIS naming decision and compatibility inventory](docs/OSIRIS-IDENTITY.md)
 
 - [Phase II empirical validation](docs/PHASE-II-EMPIRICAL-VALIDATION.md)
 - [Temporal analytics milestone](docs/KIBANA-TEMPORAL-MILESTONE.md)

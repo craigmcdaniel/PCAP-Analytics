@@ -20,5 +20,5 @@ def target(ref,columns):
 panels=[]
 for i,(title,cols,unit) in enumerate([("Packets per second",["packets"],"pps"),("Frame bytes per second",["frame_bytes"],"Bps"),("Frame size",["min_frame_bytes","avg_frame_bytes","max_frame_bytes"],"bytes")]):
     panels.append({"id":i+1,"title":title,"type":"timeseries","datasource":ds,"gridPos":{"x":0,"y":i*8,"w":24,"h":8},"targets":[target("A",cols)],"fieldConfig":{"defaults":{"unit":unit},"overrides":[]}})
-dashboard={"uid":"thoth-network","title":"THOTH PCAP Network Analytics","schemaVersion":39,"timezone":"utc","time":{"from":"now-1h","to":"now"},"panels":panels,"templating":{"list":[{"name":"capture","label":"Capture UUID","type":"textbox","query":"","current":{"text":"","value":""}}]}}
+dashboard={"uid":"thoth-network","title":"OSIRIS Network Analytics","schemaVersion":39,"timezone":"utc","time":{"from":"now-1h","to":"now"},"panels":panels,"templating":{"list":[{"name":"capture","label":"Capture UUID","type":"textbox","query":"","current":{"text":"","value":""}}]}}
 Path("grafana/dashboards/thoth-network.json").write_text(json.dumps(dashboard,indent=2)+"\n")
