@@ -4,6 +4,7 @@ import subprocess
 from collections import Counter
 from decimal import Decimal
 from .config import ROOT
+from .temporal import aggregate
 
 FIELDS = ("frame.number","frame.time_epoch","frame.len","ip.src","ip.dst",
           "ipv6.src","ipv6.dst","tcp.srcport","tcp.dstport","udp.srcport",
@@ -38,7 +39,8 @@ def process(cid):
                 counts[row["_ws.col.Protocol"]] += 1
                 out.write(json.dumps({"capture_id":cid, **row})+"\n")
         temp.replace(output)
-        return {"packets":packets,"frame_bytes":total,"protocols":dict(counts),
+        bucket_count = aggregate(output, output.with_suffix('.seconds.jsonl'))
+        return {"bucket_count":bucket_count,"packets":packets,"frame_bytes":total,"protocols":dict(counts),
                 "first_epoch":str(first) if first is not None else None,
                 "last_epoch":str(last) if last is not None else None}
     finally:
