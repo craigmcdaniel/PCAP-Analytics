@@ -11,6 +11,20 @@ from .dissector import process
 jobs = queue.Queue(maxsize=8)
 slots = threading.BoundedSemaphore(8)
 lock = threading.Lock()
+stats = {"completed_total": 0, "failed_total": 0, "packets_total": 0, "frame_bytes_total": 0, "processing_seconds_total": 0, "active": 0, "last_seconds": 0, "last_packets": 0, "last_frame_bytes": 0}
+protocols = {}
+
+def metrics():
+    with lock:
+        lines = ["# TYPE pcap_queue_depth gauge", f"pcap_queue_depth {jobs.qsize()}"]
+        for key, value in stats.items():
+            kind = "counter" if key.endswith("_total") else "gauge"
+            lines.extend([f"# TYPE pcap_{key} {kind}", f"pcap_{key} {value}"])
+        lines.append("# TYPE pcap_protocol_packets_total counter")
+        for key, value in sorted(protocols.items()):
+            lines.append("pcap_protocol_packets_total{protocol=" + json.dumps(key) + "} " + str(value))
+        return "\n".join(lines) + "\n"
+
 
 def worker():
     while True:
@@ -19,6 +33,8 @@ def worker():
         record["status"] = "processing"
         save(record)
         start = time.monotonic()
+        with lock:
+            stats["active"] = 1
         try:
             record["summary"] = process(cid)
             record["status"] = "complete"
@@ -28,6 +44,18 @@ def worker():
         finally:
             record["processing_seconds"] = time.monotonic()-start
             save(record)
+            with lock:
+                stats["active"] = 0
+                stats["last_seconds"] = record["processing_seconds"]
+                stats["processing_seconds_total"] += record["processing_seconds"]
+                stats[record["status"] + "d_total" if record["status"] == "complete" else "failed_total"] += 1
+                if record["status"] == "complete":
+                    summary = record["summary"]
+                    for key in ("packets", "frame_bytes"):
+                        stats[key + "_total"] += summary[key]
+                        stats["last_" + key] = summary[key]
+                    for key, count in summary["protocols"].items():
+                        protocols[key] = protocols.get(key, 0) + count
             jobs.task_done()
             slots.release()
 
@@ -67,9 +95,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/health":
             return self.reply(200,{"status":"ok"})
         if self.path == "/metrics":
-            return self.reply(200,"# TYPE pcap_queue_depth gauge\npcap_queue_depth "+str(jobs.qsize())+"\n","text/plain")
+            return self.reply(200,metrics(),"text/plain")
         if self.path == "/captures":
-            return self.reply(200,[p.stem for p in (ROOT/"manifests").glob("*.json")])
+            return self.reply(200,[p.stem for p in (ROOT/"manifests").glob("*.json") if not p.name.endswith(".capture.json")])
         parts = self.path.strip("/").split("/")
         if len(parts) in (2,3) and parts[0]=="captures":
             try:
@@ -86,6 +114,8 @@ def main():
     for folder in ("captures/incoming","output","manifests"):
         (ROOT/folder).mkdir(parents=True,exist_ok=True)
     for path in (ROOT/"manifests").glob("*.json"):
+        if path.name.endswith(".capture.json"):
+            continue
         record = load(path.stem)
         if record["status"] in ("queued","processing"):
             record["status"] = "failed"
