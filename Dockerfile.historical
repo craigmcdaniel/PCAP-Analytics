@@ -2,4 +2,6 @@ FROM python:3.13-slim
 RUN pip install --no-cache-dir duckdb==1.4.4
 WORKDIR /app
 COPY historical.py /app/historical.py
+COPY historical_api.py /app/historical_api.py
 USER 10001
+CMD ["python", "/app/historical_api.py"]
