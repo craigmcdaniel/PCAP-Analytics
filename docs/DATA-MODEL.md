@@ -4,3 +4,6 @@ Proposed capture manifest: capture_id (SHA-256), original filename, byte count, 
 
 ## One-second historical buckets
 See [Temporal aggregation](TEMPORAL-AGGREGATION.md) for schema and validation.
+
+## TCP conversations
+See [TCP conversations](TCP-CONVERSATIONS.md).
