@@ -27,3 +27,13 @@ docker-data/
 *.tmp
 *.bak
 *~
+captures/
+output/
+data/
+*.pcap
+*.pcapng
+*.log
+*.jsonl
+.env
+*.vhdx
+!tests/fixtures/.gitkeep
