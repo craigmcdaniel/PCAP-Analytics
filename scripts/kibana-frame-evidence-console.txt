@@ -36,3 +36,79 @@ FROM thoth-pcap-frames-v1
   AND transaction_bucket_epoch == 1796463780
 | KEEP @timestamp, frame_number, frame_role, frame_bytes, protocol, tcp_stream, request_frame, response_frame, dissector_version
 | SORT frame_number ASC
+
+# Live index import now accepted. Candidate frame destination dashboard; inspect existing dashboards before POST to avoid duplicates. Browser validation pending.
+POST kbn:/api/dashboards
+{
+  "title": "THOTH - Frame Evidence",
+  "description": "HTTP-referenced normalized request and response frame metadata.",
+  "panels": [
+    {
+      "type": "vis",
+      "grid": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 10
+      },
+      "config": {
+        "type": "metric",
+        "title": "Referenced Frames",
+        "data_source": {
+          "type": "data_view_reference",
+          "ref_id": "thoth-pcap-frames-v1"
+        },
+        "metrics": [
+          {
+            "type": "primary",
+            "operation": "count"
+          }
+        ]
+      }
+    },
+    {
+      "type": "discover_session",
+      "grid": {
+        "x": 0,
+        "y": 10,
+        "w": 48,
+        "h": 24
+      },
+      "config": {
+        "title": "Original Frame Metadata",
+        "tabs": [
+          {
+            "data_source": {
+              "type": "data_view_reference",
+              "ref_id": "thoth-pcap-frames-v1"
+            },
+            "column_order": [
+              "@timestamp",
+              "frame_number",
+              "frame_role",
+              "frame_bytes",
+              "protocol",
+              "tcp_stream",
+              "method",
+              "response_code",
+              "request_frame",
+              "response_frame",
+              "dissector_version",
+              "transaction_bucket_epoch",
+              "capture_id"
+            ],
+            "sort": [
+              {
+                "name": "frame_number",
+                "direction": "asc"
+              }
+            ],
+            "density": "compact",
+            "rows_per_page": 100,
+            "sample_size": 5000
+          }
+        ]
+      }
+    }
+  ]
+}
