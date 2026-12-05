@@ -1,0 +1,289 @@
+# Kibana Dev Tools Console provisioning reference, es-space
+# Existing environment: inspect IDs before use. POST creates new objects; on another deployment substitute returned dashboard IDs into overview before creation. Do not blindly replay POST.
+
+GET kbn:/api/data_views/data_view/thoth-pcap-temporal-v1
+
+POST kbn:/api/data_views/data_view
+{
+  "data_view": {
+    "id": "thoth-pcap-temporal-v1",
+    "name": "THOTH PCAP Temporal Analytics",
+    "title": "thoth-pcap-seconds-v1",
+    "timeFieldName": "@timestamp"
+  }
+}
+
+GET kbn:/api/data_views/data_view/thoth-pcap-tcp-v1
+
+POST kbn:/api/data_views/data_view
+{
+  "data_view": {
+    "id": "thoth-pcap-tcp-v1",
+    "name": "THOTH PCAP TCP Conversations",
+    "title": "thoth-pcap-tcp-v1",
+    "timeFieldName": "@timestamp"
+  }
+}
+
+GET kbn:/api/data_views/data_view/thoth-pcap-http-v1
+
+POST kbn:/api/data_views/data_view
+{
+  "data_view": {
+    "id": "thoth-pcap-http-v1",
+    "name": "THOTH PCAP HTTP Transactions",
+    "title": "thoth-pcap-http-v1",
+    "timeFieldName": "@timestamp"
+  }
+}
+
+# Additive migration (administrator, only if mapping absent)
+PUT thoth-pcap-http-v1/_mapping
+{
+  "properties": {
+    "bucket_epoch": {
+      "type": "long"
+    }
+  }
+}
+
+POST thoth-pcap-http-v1/_update_by_query?refresh=true
+{
+  "query": {
+    "bool": {
+      "must_not": {
+        "exists": {
+          "field": "bucket_epoch"
+        }
+      }
+    }
+  },
+  "script": {
+    "lang": "painless",
+    "source": "ctx._source.bucket_epoch = Instant.parse(ctx._source['@timestamp']).getEpochSecond();"
+  }
+}
+
+GET kbn:/api/dashboards/18afce1c-af0f-473b-890f-0984ad29bae1
+
+# Create only in fresh workspace; record returned ID.
+POST kbn:/api/dashboards
+{
+  "title": "THOTH - TCP Conversation Analysis",
+  "description": "Capture-level TCP conversation analytics.",
+  "panels": [
+    {
+      "type": "vis",
+      "grid": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 10
+      },
+      "config": {
+        "type": "metric",
+        "title": "TCP Conversations",
+        "data_source": {
+          "type": "data_view_reference",
+          "ref_id": "thoth-pcap-tcp-v1"
+        },
+        "metrics": [
+          {
+            "operation": "count",
+            "type": "primary"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+GET kbn:/api/dashboards/7f527316-30a0-4745-b643-819ed9ce623c
+
+# Create only in fresh workspace; record returned ID.
+POST kbn:/api/dashboards
+{
+  "title": "THOTH - HTTP Transaction Analysis",
+  "description": "Transaction latency and frame-level evidence.",
+  "panels": [
+    {
+      "type": "vis",
+      "grid": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 10
+      },
+      "config": {
+        "type": "metric",
+        "title": "HTTP Transactions",
+        "data_source": {
+          "type": "data_view_reference",
+          "ref_id": "thoth-pcap-http-v1"
+        },
+        "metrics": [
+          {
+            "operation": "count",
+            "type": "primary"
+          }
+        ]
+      }
+    },
+    {
+      "type": "vis",
+      "grid": {
+        "x": 24,
+        "y": 0,
+        "w": 24,
+        "h": 10
+      },
+      "config": {
+        "type": "metric",
+        "title": "Mean Latency (ms)",
+        "data_source": {
+          "type": "data_view_reference",
+          "ref_id": "thoth-pcap-http-v1"
+        },
+        "metrics": [
+          {
+            "operation": "average",
+            "type": "primary",
+            "field": "latency_ms"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+# Existing overview update; for fresh workspace POST instead and substitute new destination IDs.
+GET kbn:/api/dashboards/261540f3-8baa-4de6-a6fe-7a56c83e4739
+
+PUT kbn:/api/dashboards/261540f3-8baa-4de6-a6fe-7a56c83e4739
+{
+  "title": "THOTH - Temporal Overview",
+  "description": "Temporal analytics with shared epoch-second correlation.",
+  "panels": [
+    {
+      "type": "links",
+      "grid": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 5
+      },
+      "config": {
+        "title": "Investigation Navigation",
+        "layout": "horizontal",
+        "links": [
+          {
+            "type": "dashboardLink",
+            "destination": "18afce1c-af0f-473b-890f-0984ad29bae1",
+            "label": "TCP Conversations",
+            "options": {
+              "use_filters": true,
+              "use_time_range": false
+            }
+          },
+          {
+            "type": "dashboardLink",
+            "destination": "7f527316-30a0-4745-b643-819ed9ce623c",
+            "label": "HTTP Transactions",
+            "options": {
+              "use_filters": true,
+              "use_time_range": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "vis",
+      "grid": {
+        "x": 0,
+        "y": 5,
+        "w": 48,
+        "h": 18
+      },
+      "config": {
+        "type": "xy",
+        "title": "Packets per Second",
+        "layers": [
+          {
+            "type": "line",
+            "data_source": {
+              "type": "esql",
+              "query": "FROM thoth-pcap-seconds-v1 | KEEP bucket_epoch, packets, capture_id | SORT bucket_epoch ASC | LIMIT 10000"
+            },
+            "x": {
+              "column": "bucket_epoch"
+            },
+            "y": [
+              {
+                "column": "packets"
+              }
+            ],
+            "breakdown_by": {
+              "column": "capture_id"
+            }
+          }
+        ],
+        "drilldowns": [
+          {
+            "type": "dashboard_drilldown",
+            "trigger": "on_apply_filter",
+            "label": "Investigate HTTP Transactions",
+            "dashboard_id": "7f527316-30a0-4745-b643-819ed9ce623c",
+            "use_filters": true,
+            "use_time_range": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "vis",
+      "grid": {
+        "x": 0,
+        "y": 23,
+        "w": 48,
+        "h": 18
+      },
+      "config": {
+        "type": "xy",
+        "title": "Frame Bytes per Second",
+        "layers": [
+          {
+            "type": "line",
+            "data_source": {
+              "type": "esql",
+              "query": "FROM thoth-pcap-seconds-v1 | KEEP bucket_epoch, frame_bytes, capture_id | SORT bucket_epoch ASC | LIMIT 10000"
+            },
+            "x": {
+              "column": "bucket_epoch"
+            },
+            "y": [
+              {
+                "column": "frame_bytes"
+              }
+            ],
+            "breakdown_by": {
+              "column": "capture_id"
+            }
+          }
+        ],
+        "drilldowns": [
+          {
+            "type": "dashboard_drilldown",
+            "trigger": "on_apply_filter",
+            "label": "Investigate HTTP Transactions",
+            "dashboard_id": "7f527316-30a0-4745-b643-819ed9ce623c",
+            "use_filters": true,
+            "use_time_range": true
+          }
+        ]
+      }
+    }
+  ]
+}
+
+# Acceptance: select absolute 2026-12-05 09:35–09:45 UTC, empty KQL, then bucket 1796463780 / capture fb11ad1c-7bcb-460b-baef-bbbc373afb3c. HTTP drilldown: 43 records, 12.303 ms. Numeric epoch axis is deliberate.

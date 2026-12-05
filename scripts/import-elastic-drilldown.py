@@ -8,8 +8,8 @@ def req(method,path,body=None,ctype="application/json"):
     q=urllib.request.Request(base+path,data=body,method=method,headers={"Authorization":auth,"Content-Type":ctype})
     with urllib.request.urlopen(q,timeout=30) as r: return json.load(r)
 common={"capture_id":"keyword","source_sha256":"keyword","dissector_version":"keyword","tcp_stream":"long","@timestamp":"date_nanos"}
-schemas={"tcp":{**common,"end_timestamp":"date_nanos","observed_seconds":"double",**{k:"long" for k in ("a_to_b_packets","b_to_a_packets","a_to_b_bytes","b_to_a_bytes")}},"http":{**common,"status":"keyword","method":"keyword","request_frame":"long","response_frame":"long","response_code":"integer","request_timestamp":"date_nanos","response_timestamp":"date_nanos","latency_ms":"double","native_parity_exception":"boolean"}}
-expected={"tcp":(3,"9d4b9c8d51d165ca58508f7c74338ca63c2f376821db820ef9a436ddac351342"),"http":(1747,"5b53b083cf7d71174c04997fe53a6599fc9b0703f96602a7b9a14f1ab1d8d788")}
+schemas={"tcp":{**common,"end_timestamp":"date_nanos","observed_seconds":"double",**{k:"long" for k in ("a_to_b_packets","b_to_a_packets","a_to_b_bytes","b_to_a_bytes")}},"http":{**common,"bucket_epoch":"long","status":"keyword","method":"keyword","request_frame":"long","response_frame":"long","response_code":"integer","request_timestamp":"date_nanos","response_timestamp":"date_nanos","latency_ms":"double","native_parity_exception":"boolean"}}
+expected={"tcp":(3,"9d4b9c8d51d165ca58508f7c74338ca63c2f376821db820ef9a436ddac351342"),"http":(1747,"a4ef3b7a7cad47893a37755b78f80a67a0e47e0e884fa5405b96fe1f87527ec2")}
 for kind,(count,digest) in expected.items():
     index=f"thoth-pcap-{kind}-v1"
     data=(root/f"elastic-{kind}-v1.ndjson").read_bytes()
@@ -37,6 +37,10 @@ for kind,(count,digest) in expected.items():
             assert a["a_to_b_bytes"]["value"]+a["b_to_a_bytes"]["value"]==47420189
         else:
             assert a["exceptions"]["doc_count"]==1
+            for epoch,expected_count in ((1796463780,43),(1796463782,35)):
+                q={"query":{"bool":{"filter":[{"term":{"capture_id":"fb11ad1c-7bcb-460b-baef-bbbc373afb3c"}},{"term":{"bucket_epoch":epoch}}]}}}
+                assert req("POST","/"+index+"/_count",q)["count"]==expected_count
+            assert req("POST","/"+index+"/_count",{"query":{"exists":{"field":"bucket_epoch"}}})["count"]==1747
             assert a["statuses"]["buckets"]==[{"key":"matched","doc_count":1747}]
         created=sum(x["index"]["result"]=="created" for x in r["items"])
         assert run!=2 or created==0

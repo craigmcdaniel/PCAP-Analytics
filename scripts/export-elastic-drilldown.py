@@ -33,6 +33,7 @@ for cid in ids:
         for k in ("request_frame","response_frame","response_code"): d[k]=int(r[k]) if r[k] else None
         for k in ("request","response"): d[k+"_timestamp"]=stamp(r[k+"_epoch"]) if r[k+"_epoch"] else None
         d["latency_ms"]=float(Decimal(r["observed_latency_seconds"])*1000) if r["observed_latency_seconds"] else None
+        d["bucket_epoch"]=int(Decimal(r["request_epoch"] or r["response_epoch"]))
         d["native_parity_exception"]=cid==ids[2] and d["response_frame"]==4736
         emit(outputs["http"],"http",f'{cid}:{d["tcp_stream"]}:{d["request_frame"]}:{d["response_frame"]}',d)
 for kind,rows in outputs.items():
