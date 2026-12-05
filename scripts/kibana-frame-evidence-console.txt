@@ -1,0 +1,38 @@
+# Draft Console recipe: execute only AFTER authenticated frame import passes.
+# The bucket_epoch alias is intended to accept the existing inherited bucket filter.
+GET thoth-pcap-frames-v1/_mapping
+
+GET thoth-pcap-frames-v1/_count
+
+GET thoth-pcap-frames-v1/_count
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {"term": {"capture_id": "fb11ad1c-7bcb-460b-baef-bbbc373afb3c"}},
+        {"term": {"bucket_epoch": 1796463780}}
+      ]
+    }
+  }
+}
+
+# Expected: 3494 total, 86 selected.
+GET kbn:/api/data_views/data_view/thoth-pcap-frames-v1
+
+# Create only if absent. Original frame timestamp remains visible.
+POST kbn:/api/data_views/data_view
+{
+  "data_view": {
+    "id": "thoth-pcap-frames-v1",
+    "name": "THOTH PCAP Frame Evidence",
+    "title": "thoth-pcap-frames-v1",
+    "timeFieldName": "@timestamp"
+  }
+}
+
+# Discover ES|QL: use actual field, not alias, for explicit correlation.
+FROM thoth-pcap-frames-v1
+| WHERE capture_id == "fb11ad1c-7bcb-460b-baef-bbbc373afb3c"
+  AND transaction_bucket_epoch == 1796463780
+| KEEP @timestamp, frame_number, frame_role, frame_bytes, protocol, tcp_stream, request_frame, response_frame, dissector_version
+| SORT frame_number ASC
