@@ -10,5 +10,6 @@ Reference deployment on INFINITY, December 5, 2026. These are observations of th
 | [Historical image layers](04-historical-image-layers.png) | Python base and pinned DuckDB dependency. |
 | [Historical runtime](05-historical-image-runtime.png) | Application files, non-root user and startup command. |
 | [Historical image scan](06-historical-image-scout.png) | Docker Scout snapshot reporting 52 findings in the historical image. Review and remediation remain open; this is not a security certification. |
+| [Processor image scan](07-processor-image-scout.png) | 251.5 MB Alpine-based processor image, 17 layers, 110 packages and 28 reported vulnerabilities. Non-root runtime and TShark 4.6.9 visible; remediation remains open. |
 
 Container lifecycle controls are available through Docker Desktop. Portable installation and teardown/recovery validation remain separate development objectives.
