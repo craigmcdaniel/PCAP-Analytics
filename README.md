@@ -1,14 +1,115 @@
-# PCAP Analytics
+# THOTH — PCAP Analytics
 
-Local derivative of THOTH Weather (upstream commit 9fba59f).
-INFINITY / WSL2 / Docker Desktop; optional Elasticsearch and Kibana on CHARON.
-Source: G:\Projects\PCAP-Analytics
-Bulk data: H:\PCAP-Analytics (not tracked).
-Target: offline PCAP/PCAPNG uploads up to 50 MB (50,000,000 bytes).
+**On-demand network intelligence with evidence-level traceability.**
 
-## Status: temporal analytics proof of concept validated
-Three real CPAI captures, 48908 packets, 235 sparse one-second buckets. TShark normalization, HTTP correlation, DuckDB historical queries, Prometheus operations and Grafana historical queries operational. Elasticsearch import and replay validated; Kibana Discover browser validation confirms identical totals and original temporal activity.
+THOTH transforms offline packet captures into structured, correlated analytical datasets. Explore network activity at capture, second, HTTP transaction and frame resolution, then return to Wireshark to examine the original evidence.
 
-See [milestone](docs/KIBANA-TEMPORAL-MILESTONE.md), [empirical validation](docs/PHASE-II-EMPIRICAL-VALIDATION.md), [Elastic validation](docs/ELASTIC-SECONDS-VALIDATION.md) and [session handoff](docs/SESSION-HANDOFF-2026-12-05.md).
+The analytical engine is independent of its visualization and storage consumers. The current research deployment uses TShark, Python, DuckDB, Prometheus, Grafana, Elasticsearch and Kibana. Raw captures stay local.
 
-Not production-ready: cross-version HTTP discrepancy, repeatable deployment, restricted indexing identity, boundary/concurrency tests, transaction drill-down and Zeek integration remain open. Do not run legacy installer yet. Raw captures and secrets remain outside Git.
+## From 37,858 packets to two original frames
+
+The following screenshots document a working investigation using real CodeProject.AI (CPAI) traffic on December 5, 2026.
+
+### 1. Observe network activity
+
+Compare packet counts and byte activity across three captures, then select a second of interest.
+
+![Temporal overview of three captures](docs/screenshots/04-temporal-overview.png)
+
+### 2. Investigate individual transactions
+
+The selected second contains **43 HTTP transactions**, with a mean observed latency of **12.303 ms**. The dashboard retains the original timestamps and request/response frame references.
+
+![HTTP transaction analysis for one second](docs/screenshots/05-http-bucket-analysis.png)
+
+### 3. Isolate one transaction
+
+Select an individual latency observation to narrow the view to a single transaction: **12.017 ms**, request frame **17168**, response frame **17171**.
+
+![Single HTTP transaction](docs/screenshots/06-single-transaction.png)
+
+### 4. Return to the original packet evidence
+
+Open the original, SHA-256-verified capture in Wireshark. Filter for the identified frames:
+
+```wireshark
+frame.number == 17168 || frame.number == 17171
+```
+
+![Wireshark verification of original request and response frames](docs/screenshots/08-wireshark-verification.png)
+
+The original frame timestamps differ by **12.017 ms**, matching THOTH. The screenshot is cropped and local network identifiers are redacted; packet payloads are not published.
+
+### Frame-level investigation
+
+A separate frame-evidence view supports inherited capture and time filters. In another selection from the same capture, a 40 ms window exposes four frames representing two HTTP request/response pairs. Direct single-transaction-to-frame dashboard correlation remains a refinement; the Wireshark verification above uses the original frame references.
+
+![Frame evidence within a 40 millisecond interval](docs/screenshots/07-frame-evidence-40ms.png)
+
+## Operational observability
+
+Grafana and Prometheus monitor processor availability, ingestion jobs, processing time, throughput and protocol distribution independently of the investigative interface.
+
+![Grafana processor operations](docs/screenshots/02-grafana-operations.png)
+
+[Docker Compose services](docs/screenshots/01-docker-stack.png) · [Kibana dashboard catalog](docs/screenshots/03-kibana-dashboard-catalog.png)
+
+## Architecture
+
+```text
+PCAP / PCAPNG
+    |
+    v
+TShark + THOTH processor
+    |
+    +-- normalized packet JSONL
+    +-- one-second aggregates
+    +-- TCP conversations
+    +-- HTTP transactions
+    +-- capture manifest and provenance
+    |
+    +-- DuckDB historical API --> Grafana
+    +-- Elasticsearch export --> Kibana
+    +-- original frame references --> Wireshark
+
+Processor metrics --> Prometheus --> Grafana
+```
+
+The structured outputs do not require Elasticsearch or Grafana to be running. The existing processor uses a local HTTP ingestion endpoint; a standalone command-line entry point and portable offline HTML report are proposed, not yet implemented.
+
+## Empirical validation
+
+| Metric | Result |
+| --- | ---: |
+| Real CPAI captures | 3 |
+| Original packets | 48,908 |
+| Frame bytes | 47,420,189 |
+| Occupied one-second buckets | 235 |
+| Matched HTTP transactions (container dissector) | 1,747 |
+| HTTP-referenced frame documents | 3,494 |
+| Largest capture | 37,858 packets |
+| New frame documents on import replay | 0 |
+
+The three capture exports have deterministic document identifiers and retained source hashes. One cross-version HTTP correlation discrepancy is documented; an HTTP 200 response alone does not establish application-level detection correctness.
+
+## Development and deployment status
+
+This is a validated research proof of concept, not a turnkey production release.
+
+- Core Dockerfiles, Compose configuration, Grafana provisioning and tests are included.
+- The core stack runs on INFINITY using WSL2 / Docker Desktop; Elasticsearch and Kibana run separately on CHARON in the reference environment.
+- The ingestion limit is currently 50 MB (50,000,000 bytes).
+- Dedicated indexing identity and local frame evidence API have been tested. Persistent credential binding, portable end-to-end provisioning, exact dependency pinning, concurrency/boundary testing and Zeek integration remain open.
+- Some empirical scripts are fixture-specific and use local paths. Do not run the legacy installer.
+- Raw PCAPs, bulk data and secrets remain outside Git. No raw payloads are included in the published screenshot walkthrough.
+
+Local development source: `G:\Projects\PCAP-Analytics`; bulk storage: `H:\PCAP-Analytics`. These are reference-environment paths, not portable defaults. Originally derived from THOTH Weather (upstream commit `9fba59f`).
+
+## Technical documentation
+
+- [Phase II empirical validation](docs/PHASE-II-EMPIRICAL-VALIDATION.md)
+- [Temporal analytics milestone](docs/KIBANA-TEMPORAL-MILESTONE.md)
+- [Elasticsearch seconds validation](docs/ELASTIC-SECONDS-VALIDATION.md)
+- [HTTP and TCP drill-down validation](docs/DRILLDOWN-EXPORT-VALIDATION.md)
+- [Frame evidence validation](docs/FRAME-EVIDENCE-VALIDATION.md)
+- [Session handoff](docs/SESSION-HANDOFF-2026-12-05.md)
