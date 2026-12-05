@@ -1,0 +1,7 @@
+# Frame evidence resolver — 2026-12-05
+
+Base checkpoint 8a1734e48b72349e4d3edad203cc99ec38f9d673. Implemented read-only normalized frame metadata lookup in processor/evidence.py. Inputs: capture UUID and 1–64 distinct positive integer frame references. Requires complete manifest, matching capture identity and unique requested frame records. Returns allowlisted metadata and manifest source SHA-256; does not rehash the original PCAP or expose payloads or endpoint addresses.
+
+Empirical fixture fb11ad1c-7bcb-460b-baef-bbbc373afb3c, frames 16444 and 16447 (HTTP dashboard screenshot): POST, response 200, TCP stream 0, response request reference 16444. Reconstructed Decimal latency 12.091000000 ms, exact displayed match. Manifest hash matched previously validated acquisition hash. Observed two-frame lookup 239.36 ms on INFINITY (one measurement, not a benchmark). Six negative cases passed: zero frame, empty selection, boolean frame, over-limit selection, invalid UUID and missing frame. Both Python files compiled. Test: scripts/validate-frame-evidence.py.
+
+No service integration, endpoint exposure, container rebuild or restart performed. Next: authenticated or local-only evidence API design, test integration separately from live ingestion, preserve capture and frame provenance. Current resolver scans the normalized JSONL once per lookup; indexing or caching can follow if measured workload warrants it. Migrated Elasticsearch replay remains outstanding.
