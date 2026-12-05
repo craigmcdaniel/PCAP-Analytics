@@ -1,10 +1,24 @@
 # THOTH — PCAP Analytics
 
-**On-demand network intelligence with evidence-level traceability.**
+**Persistent evidence. Ephemeral infrastructure. On-demand intelligence.**
 
-THOTH transforms offline packet captures into structured, correlated analytical datasets. Explore network activity at capture, second, HTTP transaction and frame resolution, then return to Wireshark to examine the original evidence.
+## What if...
 
-The analytical engine is independent of its visualization and storage consumers. The current research deployment uses TShark, Python, DuckDB, Prometheus, Grafana, Elasticsearch and Kibana. Raw captures stay local.
+What if enterprise-style network analytics were accessible without an enterprise-sized infrastructure?
+
+What if an individual could spin up an analytical environment in seconds, investigate network activity, preserve the evidence, and release the computational resources when finished — without a dedicated operations team?
+
+THOTH explores that proposition through containerized processing, destination-independent datasets and multi-resolution investigation with original packet-level traceability.
+
+## The THOTH philosophy
+
+**Instantiate → Ingest → Investigate → Preserve → Terminate → Reconstitute**
+
+The infrastructure should be disposable. The evidence should not be.
+
+THOTH transforms offline packet captures into structured, correlated analytical datasets. Explore activity at capture, second, HTTP transaction and frame resolution, then return to Wireshark to examine the original evidence. The analytical engine is independent of its visualization and storage consumers. Raw captures stay local.
+
+Deterministic exports, repeatable indexing and original frame provenance have been empirically validated. Startup and shutdown in seconds, portable deployment and complete investigation restoration are design goals awaiting lifecycle benchmarks.
 
 ## From 37,858 packets to two original frames
 
@@ -52,7 +66,15 @@ Grafana and Prometheus monitor processor availability, ingestion jobs, processin
 
 ![Grafana processor operations](docs/screenshots/02-grafana-operations.png)
 
-[Docker Compose services](docs/screenshots/01-docker-stack.png) · [Kibana dashboard catalog](docs/screenshots/03-kibana-dashboard-catalog.png)
+## Runtime lifecycle
+
+The reference deployment runs four core services under Docker Compose: the processor, DuckDB historical API, Prometheus and Grafana. Elasticsearch and Kibana provide an optional extended investigative layer.
+
+![Docker Desktop lifecycle controls for the THOTH core stack](docs/screenshots/deployment/01-docker-desktop-lifecycle.png)
+
+Docker Desktop provides start, stop and rebuild controls. Capture data and normalized outputs live outside the containers; complete teardown and restoration still require a reproducibility test.
+
+[Deployment and resource evidence](docs/screenshots/deployment/) · [Kibana dashboard catalog](docs/screenshots/03-kibana-dashboard-catalog.png) · [Discover and ES|QL investigations](docs/screenshots/discover/)
 
 ## Architecture
 
