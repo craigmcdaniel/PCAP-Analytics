@@ -26,7 +26,20 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "none"
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          }
         },
         "overrides": []
       }
@@ -54,7 +67,11 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "short"
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
         },
         "overrides": []
       }
@@ -82,14 +99,18 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "short"
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
         },
         "overrides": []
       }
     },
     {
       "id": 4,
-      "title": "Completed jobs",
+      "title": "Completed jobs (since processor start)",
       "type": "stat",
       "gridPos": {
         "x": 0,
@@ -110,14 +131,18 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "short"
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
         },
         "overrides": []
       }
     },
     {
       "id": 5,
-      "title": "Failed jobs",
+      "title": "Failed jobs (since processor start)",
       "type": "stat",
       "gridPos": {
         "x": 8,
@@ -138,7 +163,20 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "short"
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
         },
         "overrides": []
       }
@@ -166,7 +204,11 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "s"
+          "unit": "s",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
         },
         "overrides": []
       }
@@ -194,7 +236,11 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "short"
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
         },
         "overrides": []
       }
@@ -222,14 +268,18 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "bytes"
+          "unit": "bytes",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
         },
         "overrides": []
       }
     },
     {
       "id": 9,
-      "title": "Last packets per second",
+      "title": "Last processing throughput (packets/s)",
       "type": "stat",
       "gridPos": {
         "x": 16,
@@ -244,20 +294,25 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "pcap_last_packets / clamp_min(pcap_last_seconds, 0.000001)",
-          "legendFormat": "Last packets per second"
+          "expr": "pcap_last_packets / clamp_min(pcap_last_seconds, 0.000001) and (pcap_last_seconds > 0)",
+          "legendFormat": "Last processing throughput (packets/s)"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "pps"
+          "unit": "pps",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
         },
         "overrides": []
-      }
+      },
+      "description": "Processed volume divided by processing wall time, not captured network traffic rate."
     },
     {
       "id": 10,
-      "title": "Last frame bytes per second",
+      "title": "Last processing throughput (frame bytes/s)",
       "type": "stat",
       "gridPos": {
         "x": 0,
@@ -272,20 +327,25 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "pcap_last_frame_bytes / clamp_min(pcap_last_seconds, 0.000001)",
-          "legendFormat": "Last frame bytes per second"
+          "expr": "pcap_last_frame_bytes / clamp_min(pcap_last_seconds, 0.000001) and (pcap_last_seconds > 0)",
+          "legendFormat": "Last processing throughput (frame bytes/s)"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "Bps"
+          "unit": "Bps",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
         },
         "overrides": []
-      }
+      },
+      "description": "Processed volume divided by processing wall time, not captured network traffic rate."
     },
     {
       "id": 11,
-      "title": "Protocol totals",
+      "title": "Protocol totals (since processor start)",
       "type": "timeseries",
       "gridPos": {
         "x": 8,
