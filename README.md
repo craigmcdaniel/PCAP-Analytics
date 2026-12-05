@@ -2,6 +2,8 @@
 
 **Persistent evidence. Ephemeral infrastructure. On-demand intelligence.**
 
+*A [DERP (Derived Entropic Rememory Protocol)](https://github.com/craigmcdaniel/Derived-Entropic-Rememory-Protocol) research project, developed using an evidence-driven, cross-session AI-assisted engineering methodology.*
+
 ## What if...
 
 What if enterprise-style network analytics were accessible without an enterprise-sized infrastructure?
@@ -126,6 +128,14 @@ This is a validated research proof of concept, not a turnkey production release.
 - Raw PCAPs, bulk data and secrets remain outside Git. No raw payloads are included in the published screenshot walkthrough.
 
 Local development source: `G:\Projects\PCAP-Analytics`; bulk storage: `H:\PCAP-Analytics`. These are reference-environment paths, not portable defaults. Originally derived from THOTH Weather (upstream commit `9fba59f`).
+
+## Development provenance
+
+> The human asked for packet analytics. The AI was given a terminal. Things escalated. Human supervision remains enabled.
+
+THOTH is also an experiment in human-directed, AI-assisted software engineering. According to the project author, all application coding was performed through Remote Desktop Commander, with ChatGPT assisting remotely across the development environment. The manual execution exception was Elasticsearch/Kibana Dev Tools Console configuration, where the author submitted requests supplied by the assistant because authenticated remote console automation had not yet been established. Human direction, visual inspection and acceptance decisions remained integral to development.
+
+The Rememory Protocol methodology uses Git as the authoritative engineering record, persistent research artifacts, empirical validation, cross-session handoffs and evidence reconciliation before work resumes. DERP is a development methodology, not a THOTH runtime dependency.
 
 ## Technical documentation
 
