@@ -1,0 +1,5 @@
+# Drill-down export checkpoint
+
+Fixture-specific exporter and importer prepared for TCP conversations and HTTP transactions. Both scripts compile. Two export runs returned identical SHA-256 values and counts. Destination hashes independently matched on CHARON F:/Observation. TCP: 3 documents, 1602 bytes, SHA-256 9d4b9c8d51d165ca58508f7c74338ca63c2f376821db820ef9a436ddac351342. HTTP: 1747 documents, 1100296 bytes, SHA-256 5b53b083cf7d71174c04997fe53a6599fc9b0703f96602a7b9a14f1ab1d8d788.
+
+TCP directional packet/byte totals agree with manifests. HTTP status counts agree with manifests; known native parity exception flagged. Capture UUID and stream number are composite correlation keys. Export omits endpoint addresses and raw payloads. The TCP start/end interval must be queried for overlap; HTTP event timestamp uses request time or response time if request absent. Dissector version is fixture-specific. Strict mapping and replay checks are prepared but live import not verified. Dedicated indexing identity is provisioned; authorized local credential binding remains pending. Do not assume new indices exist. Existing temporal index unchanged.
