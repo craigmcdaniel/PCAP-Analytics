@@ -112,3 +112,177 @@ POST kbn:/api/dashboards
     }
   ]
 }
+
+# HTTP-to-frame navigation candidate, based on returned HTTP panel IDs. Browser validation pending.
+PUT kbn:/api/dashboards/7f527316-30a0-4745-b643-819ed9ce623c
+{
+  "title": "THOTH - HTTP Transaction Analysis",
+  "description": "Transaction latency and frame-level evidence.",
+  "options": {
+    "auto_apply_filters": true,
+    "hide_panel_borders": false,
+    "hide_panel_titles": false,
+    "sync_colors": false,
+    "sync_cursor": true,
+    "sync_tooltips": false,
+    "use_margins": true
+  },
+  "tags": [],
+  "filters": [],
+  "panels": [
+    {
+      "type": "links",
+      "grid": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 5
+      },
+      "config": {
+        "title": "Evidence Navigation",
+        "layout": "horizontal",
+        "links": [
+          {
+            "type": "dashboardLink",
+            "destination": "1d720734-5927-4544-9f55-8de9f3d70a02",
+            "label": "View Original Frames",
+            "options": {
+              "use_filters": true,
+              "use_time_range": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "2ef19d54-b8f9-4a05-88cd-92b0d0fe9ad5",
+      "type": "vis",
+      "grid": {
+        "x": 0,
+        "y": 5,
+        "w": 24,
+        "h": 10
+      },
+      "config": {
+        "type": "metric",
+        "title": "HTTP Transactions",
+        "data_source": {
+          "type": "data_view_reference",
+          "ref_id": "thoth-pcap-http-v1"
+        },
+        "metrics": [
+          {
+            "type": "primary",
+            "operation": "count"
+          }
+        ]
+      }
+    },
+    {
+      "id": "4c2658ef-53fa-4b42-a1d8-826add0cb581",
+      "type": "vis",
+      "grid": {
+        "x": 24,
+        "y": 5,
+        "w": 24,
+        "h": 10
+      },
+      "config": {
+        "type": "metric",
+        "title": "Mean Latency (ms)",
+        "data_source": {
+          "type": "data_view_reference",
+          "ref_id": "thoth-pcap-http-v1"
+        },
+        "metrics": [
+          {
+            "type": "primary",
+            "operation": "average",
+            "field": "latency_ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f91b8cb3-fbf0-4332-b0b1-ae07ed8db9c7",
+      "type": "vis",
+      "grid": {
+        "x": 0,
+        "y": 15,
+        "w": 48,
+        "h": 16
+      },
+      "config": {
+        "type": "xy",
+        "title": "Individual HTTP Transaction Latency (ms)",
+        "axis": {
+          "x": {
+            "scale": "temporal"
+          }
+        },
+        "layers": [
+          {
+            "type": "line",
+            "data_source": {
+              "type": "esql",
+              "query": "FROM thoth-pcap-http-v1 | KEEP @timestamp, latency_ms, capture_id | SORT @timestamp ASC | LIMIT 10000"
+            },
+            "x": {
+              "column": "@timestamp"
+            },
+            "y": [
+              {
+                "column": "latency_ms"
+              }
+            ],
+            "breakdown_by": {
+              "column": "capture_id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "2ec1265b-e00a-4342-b87f-b86185601656",
+      "type": "discover_session",
+      "grid": {
+        "x": 0,
+        "y": 31,
+        "w": 48,
+        "h": 22
+      },
+      "config": {
+        "title": "HTTP Transaction Evidence",
+        "tabs": [
+          {
+            "data_source": {
+              "type": "data_view_reference",
+              "ref_id": "thoth-pcap-http-v1"
+            },
+            "column_order": [
+              "@timestamp",
+              "latency_ms",
+              "method",
+              "response_code",
+              "tcp_stream",
+              "request_frame",
+              "response_frame",
+              "native_parity_exception",
+              "dissector_version",
+              "capture_id"
+            ],
+            "sort": [
+              {
+                "name": "@timestamp",
+                "direction": "asc"
+              }
+            ],
+            "density": "compact",
+            "rows_per_page": 50,
+            "sample_size": 5000
+          }
+        ]
+      }
+    }
+  ]
+}
