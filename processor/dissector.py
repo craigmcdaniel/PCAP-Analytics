@@ -6,18 +6,19 @@ from decimal import Decimal
 from .config import ROOT
 from .temporal import aggregate
 from .conversations import aggregate_tcp
+from .http_transactions import correlate
 
 FIELDS = ("frame.number","frame.time_epoch","frame.len","ip.src","ip.dst",
           "ipv6.src","ipv6.dst","tcp.srcport","tcp.dstport","udp.srcport",
           "udp.dstport","_ws.col.Protocol","tcp.stream","http.request.method",
-          "http.response.code")
+          "http.response.code","http.request_in","http.response_in","http.time")
 
 def process(cid):
     source = ROOT / "captures" / "incoming" / (cid + ".pcap")
     output = ROOT / "output" / (cid + ".jsonl")
     temp = output.with_suffix(".tmp")
     raw = output.with_suffix(".tsv.tmp")
-    command = ["tshark","-n","-r",str(source),"-T","fields","-E","occurrence=f"]
+    command = ["tshark","-n","-2","-r",str(source),"-d","tcp.port==32168,http","-T","fields","-E","occurrence=f"]
     for field in FIELDS:
         command.extend(["-e",field])
     counts = Counter()
@@ -42,7 +43,8 @@ def process(cid):
         temp.replace(output)
         bucket_count = aggregate(output, output.with_suffix('.seconds.jsonl'))
         tcp_count = aggregate_tcp(output, output.with_suffix('.tcp.jsonl'))
-        return {"tcp_stream_count":tcp_count,"bucket_count":bucket_count,"packets":packets,"frame_bytes":total,"protocols":dict(counts),
+        http_counts = correlate(output, output.with_suffix(".http.jsonl"))
+        return {"http_transactions":http_counts,"tcp_stream_count":tcp_count,"bucket_count":bucket_count,"packets":packets,"frame_bytes":total,"protocols":dict(counts),
                 "first_epoch":str(first) if first is not None else None,
                 "last_epoch":str(last) if last is not None else None}
     finally:

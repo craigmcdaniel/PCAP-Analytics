@@ -7,3 +7,6 @@ See [Temporal aggregation](TEMPORAL-AGGREGATION.md) for schema and validation.
 
 ## TCP conversations
 See [TCP conversations](TCP-CONVERSATIONS.md).
+
+## HTTP transactions
+See [HTTP transactions](HTTP-TRANSACTIONS.md).
