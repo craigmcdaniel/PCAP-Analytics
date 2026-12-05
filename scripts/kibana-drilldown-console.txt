@@ -287,3 +287,140 @@ PUT kbn:/api/dashboards/261540f3-8baa-4de6-a6fe-7a56c83e4739
 }
 
 # Acceptance: select absolute 2026-12-05 09:35–09:45 UTC, empty KQL, then bucket 1796463780 / capture fb11ad1c-7bcb-460b-baef-bbbc373afb3c. HTTP drilldown: 43 records, 12.303 ms. Numeric epoch axis is deliberate.
+
+# Expanded HTTP dashboard, browser validated. Inspect existing object before updating.
+PUT kbn:/api/dashboards/7f527316-30a0-4745-b643-819ed9ce623c
+{
+  "title": "THOTH - HTTP Transaction Analysis",
+  "description": "Transaction latency and frame-level evidence.",
+  "panels": [
+    {
+      "id": "2ef19d54-b8f9-4a05-88cd-92b0d0fe9ad5",
+      "type": "vis",
+      "grid": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 10
+      },
+      "config": {
+        "type": "metric",
+        "title": "HTTP Transactions",
+        "data_source": {
+          "type": "data_view_reference",
+          "ref_id": "thoth-pcap-http-v1"
+        },
+        "metrics": [
+          {
+            "operation": "count",
+            "type": "primary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "4c2658ef-53fa-4b42-a1d8-826add0cb581",
+      "type": "vis",
+      "grid": {
+        "x": 24,
+        "y": 0,
+        "w": 24,
+        "h": 10
+      },
+      "config": {
+        "type": "metric",
+        "title": "Mean Latency (ms)",
+        "data_source": {
+          "type": "data_view_reference",
+          "ref_id": "thoth-pcap-http-v1"
+        },
+        "metrics": [
+          {
+            "operation": "average",
+            "type": "primary",
+            "field": "latency_ms"
+          }
+        ]
+      }
+    },
+    {
+      "type": "vis",
+      "grid": {
+        "x": 0,
+        "y": 10,
+        "w": 48,
+        "h": 16
+      },
+      "config": {
+        "type": "xy",
+        "title": "Individual HTTP Transaction Latency (ms)",
+        "axis": {
+          "x": {
+            "scale": "temporal"
+          }
+        },
+        "layers": [
+          {
+            "type": "line",
+            "data_source": {
+              "type": "esql",
+              "query": "FROM thoth-pcap-http-v1 | KEEP @timestamp, latency_ms, capture_id | SORT @timestamp ASC | LIMIT 10000"
+            },
+            "x": {
+              "column": "@timestamp"
+            },
+            "y": [
+              {
+                "column": "latency_ms"
+              }
+            ],
+            "breakdown_by": {
+              "column": "capture_id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "discover_session",
+      "grid": {
+        "x": 0,
+        "y": 26,
+        "w": 48,
+        "h": 22
+      },
+      "config": {
+        "title": "HTTP Transaction Evidence",
+        "tabs": [
+          {
+            "data_source": {
+              "type": "data_view_reference",
+              "ref_id": "thoth-pcap-http-v1"
+            },
+            "column_order": [
+              "@timestamp",
+              "latency_ms",
+              "method",
+              "response_code",
+              "tcp_stream",
+              "request_frame",
+              "response_frame",
+              "native_parity_exception",
+              "dissector_version",
+              "capture_id"
+            ],
+            "sort": [
+              {
+                "name": "@timestamp",
+                "direction": "asc"
+              }
+            ],
+            "density": "compact",
+            "rows_per_page": 50,
+            "sample_size": 5000
+          }
+        ]
+      }
+    }
+  ]
+}
