@@ -21,3 +21,11 @@ DC unattended service/startup for CHARON and INFINITY; durable Elastic deploymen
 
 ## Message to next session
 Hi, future me. Check the repository first. Reconcile evidence, then resume; repetition is not verification.
+
+## Superseding checkpoint — temporal analytics milestone, 07:08 EST
+Read this section before acting on earlier next-phase instructions. Base e68179f95c5adf17dfecbf4ae8f4ef48e7716170; milestone commit follows. Reconcile actual local and remote HEAD before execution.
+- All three real fixtures ingested. 48908 packets, 235 occupied seconds, 47420189 frame bytes; Grafana queries and Elasticsearch aggregates agree. See PHASE-II-EMPIRICAL-VALIDATION.md and ELASTIC-SECONDS-VALIDATION.md. HTTP parity remains unresolved for one response in largest fixture (native 4.4.8 versus container 4.6.9). Do not re-upload fixtures.
+- CHARON authenticated ES health yellow, no unassigned primaries; ES remains internal. thoth-pcap-seconds-v1 populated and replay validated without duplicates. Existing SMB transfer used; F:/Observation holds aggregate export and import script. No new port exposure.
+- Kibana HTTPS preserved; data view created via authenticated Dev Tools in es-space. Discover browser evidence confirms exact totals (43 ms) and individual temporal records (38 ms), zoomed capture timeline. See KIBANA-TEMPORAL-MILESTONE.md and scripts/kibana-temporal-console.txt.
+- THOTH Node-RED healthy at last inspection; PNY F: recovery directories created, no sensitive backups yet. Kibana keystore lists all three encryption keys and Elasticsearch password; persistence wiring deferred. No secret values in Git.
+- Next: design separate packet/byte temporal charts, transaction-level schema and deterministic IDs, provenance-aware HTTP discrepancy validation, then cross-system correlation. Dedicated restricted indexing identity and durable deployment remain backlog. Monday interview is explicitly out of band; prioritize project engineering.

@@ -1,0 +1,23 @@
+# Kibana Dev Tools Console (space es-space)
+# Check first; create only if absent. If present, verify configuration rather than overwrite.
+GET kbn:/api/data_views/data_view/thoth-pcap-temporal-v1
+
+POST kbn:/api/data_views/data_view
+{
+  "data_view": {
+    "id": "thoth-pcap-temporal-v1",
+    "name": "THOTH PCAP Temporal Analytics",
+    "title": "thoth-pcap-seconds-v1",
+    "timeFieldName": "@timestamp"
+  }
+}
+
+GET kbn:/api/data_views/data_view/thoth-pcap-temporal-v1
+
+# Discover ES|QL (run queries separately; absolute time 2026-12-05 09:35–09:45 UTC)
+FROM thoth-pcap-seconds-v1
+| STATS buckets = COUNT(*), total_packets = SUM(packets), total_bytes = SUM(frame_bytes)
+
+FROM thoth-pcap-seconds-v1
+| KEEP @timestamp, packets, frame_bytes, capture_id
+| SORT @timestamp ASC
