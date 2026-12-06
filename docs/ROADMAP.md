@@ -28,3 +28,14 @@ Each phase requires passing relevant tests before promotion.
 **Acceptance gates:** A supported capture completes through the dropzone and produces the same validated packet counts, HTTP results and source-frame provenance as the existing pipeline. Duplicate, malformed, oversized, cancelled and failed jobs have bounded, understandable outcomes. No unintended raw-capture exposure. Measure peak resources and verify large-file limits before lifting the current ceiling.
 
 No implementation, deployment or changes to the running stack are authorized by this roadmap entry.
+
+## Competitive benchmark — commercial feasibility (proposed)
+
+**Status:** Deferred; research only. Compare OSIRIS against A-Packets and PcapAI using the same independently validated synthetic PCAP fixture. Verify current service limits, pricing, privacy and retention terms before any upload. Use only synthetic data approved for external/public disclosure; never upload existing home-lab camera captures, credentials, personal information or customer traffic.
+
+- Establish ground truth with local TShark/Wireshark, including fixture SHA-256, packet counts, HTTP request/response pairing, latency and source frame references.
+- Compare accuracy, protocol coverage, temporal resolution, original-frame traceability, processing time, analyst workflow, reports and automated interpretation. Mark unavailable capabilities rather than guessing.
+- Record reproducible results, service versions or observation dates, costs and limitations. Identify both competitor advantages and potential OSIRIS differentiators; convert observed gaps into backlog items.
+- Evaluate willingness to pay separately from technical capability; benchmark results do not establish market demand.
+
+No external uploads, subscriptions, purchases or implementation are authorized by this note.
