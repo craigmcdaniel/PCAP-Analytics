@@ -1,3 +1,10 @@
+---
+id: OSIRIS-KIBANA-TEMPORAL-MILESTONE-001
+project: OSIRIS
+type: milestone
+created: 2026-12-05
+---
+
 # Milestone: wire-to-Kibana temporal analytics — 2026-12-05
 
 ## Acceptance evidence
@@ -12,3 +19,10 @@ Temporal analytics proof of concept achieved. Separate packet and byte chart sca
 
 ## Reproduction
 See scripts/kibana-temporal-console.txt for successful Console provisioning and Discover queries. Use existing authenticated session in es-space; no changes to TLS or credentials. No raw captures, secrets or normalized records in Git.
+
+
+## Related documents
+
+- [ELASTIC-SECONDS-VALIDATION](ELASTIC-SECONDS-VALIDATION.md)
+- [HISTORICAL-GRAFANA-VALIDATION](HISTORICAL-GRAFANA-VALIDATION.md)
+- [PHASE-II-EMPIRICAL-VALIDATION](PHASE-II-EMPIRICAL-VALIDATION.md)

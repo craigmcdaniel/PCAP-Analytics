@@ -1,3 +1,10 @@
+---
+id: OSIRIS-OVERVIEW-001
+project: OSIRIS
+type: overview
+created: 2026-10-14
+---
+
 # OSIRIS — PCAP Analytics
 
 **Observational System for Indexed Reconstruction of Internet Sessions.**
@@ -159,3 +166,11 @@ OSIRIS is the project identity adopted on December 5, 2026. Existing Compose pro
 - [HTTP and TCP drill-down validation](docs/DRILLDOWN-EXPORT-VALIDATION.md)
 - [Frame evidence validation](docs/FRAME-EVIDENCE-VALIDATION.md)
 - [Session handoff](docs/SESSION-HANDOFF-2026-12-05.md)
+
+
+## Related documents
+
+- [PROJECT-CHARTER](docs/PROJECT-CHARTER.md)
+- [ARCHITECTURE](docs/ARCHITECTURE.md)
+- [ROADMAP](docs/ROADMAP.md)
+- [TEST-PLAN](docs/TEST-PLAN.md)

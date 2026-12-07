@@ -1,3 +1,10 @@
+---
+id: OSIRIS-ARCHITECTURE-REVIEW-001
+project: OSIRIS
+type: review
+created: 2026-12-05
+---
+
 # Architectural review — 2026-12-05
 
 ## Verified
@@ -17,3 +24,10 @@ One authorized or synthetic capture, local upload up to 50 MB, processing status
 
 ## Decision gates
 Confirm data format and dashboard data source before implementation; verify runtime mounts and parser availability; test before claiming readiness. No test results or performance guarantees yet.
+
+
+## Related documents
+
+- [ARCHITECTURE](ARCHITECTURE.md)
+- [DECISIONS](DECISIONS.md)
+- [MIGRATION](MIGRATION.md)

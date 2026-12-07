@@ -1,3 +1,10 @@
+---
+id: OSIRIS-PHASE-II-EMPIRICAL-VALIDATION-001
+project: OSIRIS
+type: validation
+created: 2026-12-05
+---
+
 # Phase II empirical validation — 2026-12-05
 
 Base checkpoint 5202a41d9541cced9d25ff343770129e6bf01b79 verified local/remote, clean before work. All three devices online; THOTH Node-RED container healthy, LAN HTTP 200, zero restarts (flows not tested).
@@ -25,3 +32,10 @@ Next: reconcile cross-version HTTP reference behavior, then complete strict reru
 
 ## Follow-up: dashboard semantics and dissector provenance
 At checkpoint 962420c, native 4.4.8 flagged frame 4726 out-of-order; container 4.6.9 flagged retransmission and linked response 4736 with HTTP time 19.189 ms. Cause and ground truth remain unresolved. Record dissector version/configuration with future derived data. Operations dashboard now uses fixed blue for workload measures, health thresholds for availability/failures, explicit processor-start counter scope and processing-throughput labels. Throughput queries suppress zero-duration results. Container bind-mounted dashboard verified; user confirmed blue browser rendering. No processor restart or re-ingestion. Authenticated dashboard API follow-up was blocked by tool safety checks; full historical browser rendering remains unverified.
+
+
+## Related documents
+
+- [FIRST-CPAI-VALIDATION](FIRST-CPAI-VALIDATION.md)
+- [KIBANA-TEMPORAL-MILESTONE](KIBANA-TEMPORAL-MILESTONE.md)
+- [TEST-PLAN](TEST-PLAN.md)

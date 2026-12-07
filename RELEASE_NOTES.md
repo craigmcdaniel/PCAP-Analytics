@@ -1,3 +1,10 @@
+---
+id: OSIRIS-RELEASE-NOTES-001
+project: OSIRIS
+type: release-notes
+created: 2026-10-14
+---
+
 # OSIRIS research checkpoints and inherited release notes
 
 ## 2026-12-05 — OSIRIS identity
@@ -103,3 +110,9 @@ Earlier releases established:
 - Reset mode.
 - Full-unmount mode.
 - Location-neutral packaging.
+
+
+## Related documents
+
+- [OSIRIS-IDENTITY](docs/OSIRIS-IDENTITY.md)
+- [MIGRATION](docs/MIGRATION.md)

@@ -1,3 +1,10 @@
+---
+id: OSIRIS-PUBLIC-DISCLOSURE-REVIEW-2026-12-06-001
+project: OSIRIS
+type: review
+created: 2026-12-06
+---
+
 # Public disclosure review — 2026-12-06
 
 Scope: current public branch `pcap-scaffold`, targeted checks following an independent historical review, and visual inspection of all 18 published screenshots. This is a disclosure review, not a penetration test or comprehensive secret-scanning certification.
@@ -14,3 +21,9 @@ Scope: current public branch `pcap-scaffold`, targeted checks following an indep
 ## Disposition
 
 Current-tree handoff cleanup and screenshot review complete. No changes to the running analytics stack, no capture publication, and no Git history rewrite. Historical credential reuse remains an operator-side verification item. Preserve technical evidence and keep raw captures private.
+
+
+## Related documents
+
+- [SESSION-HANDOFF-2026-12-05](SESSION-HANDOFF-2026-12-05.md)
+- [PHASE-II-EMPIRICAL-VALIDATION](PHASE-II-EMPIRICAL-VALIDATION.md)

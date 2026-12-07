@@ -1,3 +1,10 @@
+---
+id: OSIRIS-SESSION-HANDOFF-2026-12-05-001
+project: OSIRIS
+type: handoff
+created: 2026-12-05
+---
+
 # Session handoff — 2026-12-05
 
 Historical engineering checkpoint. Later repository commits supersede these instructions; reconcile current evidence before executing.
@@ -33,3 +40,10 @@ See DRILLDOWN-EXPORT-VALIDATION.md and scripts/kibana-drilldown-console.txt.
 - Preserve scripts, distinguish observed from inferred results, and verify repository synchronization.
 
 Reconcile evidence before resuming. Repetition is not verification.
+
+
+## Related documents
+
+- [ROADMAP](ROADMAP.md)
+- [KIBANA-TEMPORAL-MILESTONE](KIBANA-TEMPORAL-MILESTONE.md)
+- [DRILLDOWN-EXPORT-VALIDATION](DRILLDOWN-EXPORT-VALIDATION.md)

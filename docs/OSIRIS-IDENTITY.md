@@ -1,3 +1,10 @@
+---
+id: OSIRIS-OSIRIS-IDENTITY-001
+project: OSIRIS
+type: decisions
+created: 2026-12-05
+---
+
 # OSIRIS identity and compatibility decision
 
 **Adopted:** 2026-12-05
@@ -33,3 +40,10 @@ Changing Compose project names could create new named volumes or parallel contai
 OSIRIS continues to ingest and normalize captures without external telemetry. A future runner may consume a versioned capture anchor manifest (capture UUID, source SHA-256, exact first/last timestamps and coverage) and invoke the independent TMI acquisition appliance. TMI may also discover overlapping captures in reverse by indexing existing manifests. Evidence returned by TMI is a separate versioned bundle; it does not replace packet observations or imply causation.
 
 This checkpoint establishes naming and ownership boundaries, not a new runtime feature. Historical validation is retained rather than rewritten.
+
+
+## Related documents
+
+- [PROJECT-CHARTER](PROJECT-CHARTER.md)
+- [DECISIONS](DECISIONS.md)
+- [ROADMAP](ROADMAP.md)

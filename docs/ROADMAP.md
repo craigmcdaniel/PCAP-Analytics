@@ -1,4 +1,11 @@
-﻿# OSIRIS roadmap
+---
+id: OSIRIS-ROADMAP-001
+project: OSIRIS
+type: roadmap
+created: 2026-12-05
+---
+
+# OSIRIS roadmap
 
 1. Documentation and migration inventory: review scope and decisions.
 2. Offline processing: validate fixture parsing and deterministic normalized output.
@@ -39,3 +46,10 @@ No implementation, deployment or changes to the running stack are authorized by 
 - Evaluate willingness to pay separately from technical capability; benchmark results do not establish market demand.
 
 No external uploads, subscriptions, purchases or implementation are authorized by this note.
+
+
+## Related documents
+
+- [PROJECT-CHARTER](PROJECT-CHARTER.md)
+- [DECISIONS](DECISIONS.md)
+- [TEST-PLAN](TEST-PLAN.md)

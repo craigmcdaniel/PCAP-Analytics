@@ -1,3 +1,10 @@
+---
+id: OSIRIS-DRILLDOWN-EXPORT-VALIDATION-001
+project: OSIRIS
+type: validation
+created: 2026-12-05
+---
+
 # Drill-down export checkpoint
 
 Fixture-specific exporter and importer prepared for TCP conversations and HTTP transactions. Both scripts compile. Two export runs returned identical SHA-256 values and counts. Destination hashes independently matched on CHARON F:/Observation. TCP: 3 documents, 1602 bytes, SHA-256 9d4b9c8d51d165ca58508f7c74338ca63c2f376821db820ef9a436ddac351342. HTTP: 1747 documents, 1100296 bytes, SHA-256 5b53b083cf7d71174c04997fe53a6599fc9b0703f96602a7b9a14f1ab1d8d788.
@@ -13,3 +20,10 @@ Exporter and importer now persist bucket_epoch, validate both selected bucket co
 
 ## HTTP investigation dashboard acceptance
 User-deployed HTTP dashboard update retained existing dashboard ID and metrics, added temporal-axis individual latency chart and inline Discover document table. User screenshot confirms 43 documents with inherited bucket_epoch 1796463780 and capture UUID, subsecond latency plot, original frame references, HTTP method/status, TCP stream, dissector version and native parity flag. Browser validation of detailed dashboard passed; raw frame retrieval not implemented. Screenshot evidence summarized, not committed. Exact provisioning request appended to scripts/kibana-drilldown-console.txt. Migrated authenticated replay remains outstanding.
+
+
+## Related documents
+
+- [HTTP-TRANSACTIONS](HTTP-TRANSACTIONS.md)
+- [TCP-CONVERSATIONS](TCP-CONVERSATIONS.md)
+- [FRAME-EVIDENCE-VALIDATION](FRAME-EVIDENCE-VALIDATION.md)

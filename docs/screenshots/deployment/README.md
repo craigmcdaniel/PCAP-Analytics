@@ -1,3 +1,10 @@
+---
+id: OSIRIS-SCREENSHOTS-DEPLOYMENT-001
+project: OSIRIS
+type: evidence-index
+created: 2026-12-05
+---
+
 # Deployment screenshots
 
 Reference deployment on INFINITY, December 5, 2026. These are observations of the working development environment, not minimum hardware requirements or a fresh-install acceptance test.
@@ -13,3 +20,9 @@ Reference deployment on INFINITY, December 5, 2026. These are observations of th
 | [Processor image scan](07-processor-image-scout.png) | 251.5 MB Alpine-based processor image, 17 layers, 110 packages and 28 reported vulnerabilities. Non-root runtime and TShark 4.6.9 visible; remediation remains open. |
 
 Container lifecycle controls are available through Docker Desktop. Portable installation and teardown/recovery validation remain separate development objectives.
+
+
+## Related documents
+
+- [COMPOSE-VALIDATION](../../COMPOSE-VALIDATION.md)
+- [OBSERVABILITY-VALIDATION](../../OBSERVABILITY-VALIDATION.md)

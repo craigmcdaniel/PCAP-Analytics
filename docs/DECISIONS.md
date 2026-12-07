@@ -1,4 +1,11 @@
-﻿# Architecture decisions
+---
+id: OSIRIS-DECISIONS-001
+project: OSIRIS
+type: decisions
+created: 2026-12-05
+---
+
+# Architecture decisions
 
 - ADR-001 Accepted: derive from THOTH Weather rather than rebuild infrastructure.
 - ADR-002 Accepted: remove weather workload; PCAP becomes primary workload.
@@ -12,3 +19,9 @@
 - ADR-009 Proposed: use versioned temporal anchors and evidence bundles for optional TMI enrichment; no Docker socket or mandatory TMI runtime dependency.
 
 Accepted means explicitly agreed in conversation; proposed decisions require review.
+
+
+## Related documents
+
+- [ARCHITECTURE](ARCHITECTURE.md)
+- [MIGRATION](MIGRATION.md)

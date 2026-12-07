@@ -1,3 +1,10 @@
+---
+id: OSIRIS-FRAME-EVIDENCE-VALIDATION-001
+project: OSIRIS
+type: validation
+created: 2026-12-05
+---
+
 # Frame evidence resolver — 2026-12-05
 
 Base checkpoint 8a1734e48b72349e4d3edad203cc99ec38f9d673. Implemented read-only normalized frame metadata lookup in processor/evidence.py. Inputs: capture UUID and 1–64 distinct positive integer frame references. Requires complete manifest, matching capture identity and unique requested frame records. Returns allowlisted metadata and manifest source SHA-256; does not rehash the original PCAP or expose payloads or endpoint addresses.
@@ -20,3 +27,9 @@ User returned successful data view and dashboard API responses. Space es-space; 
 
 ## HTTP-to-frame navigation acceptance
 User confirmed the HTTP dashboard's new View Original Frames link works after applying the saved PUT recipe. The accepted workflow is temporal overview -> HTTP transaction analysis -> HTTP-referenced frame evidence, with capture/bucket filters and time range configured for inheritance. Prior programmatic acceptance established 43 HTTP transactions and 86 referenced frames for the known bucket. User confirmed navigation in browser; no new screenshot or numerical browser output supplied for this increment. Existing HTTP panel IDs preserved in the provisioning recipe. Single-transaction selection remains pending; do not interpret bucket-level navigation as transaction-specific retrieval. No new ports or service restarts.
+
+
+## Related documents
+
+- [HTTP-TRANSACTIONS](HTTP-TRANSACTIONS.md)
+- [DRILLDOWN-EXPORT-VALIDATION](DRILLDOWN-EXPORT-VALIDATION.md)
