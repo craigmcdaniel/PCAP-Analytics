@@ -1,4 +1,6 @@
 import json
+import signal
+import threading
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit, parse_qs
@@ -37,4 +39,8 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 if __name__=="__main__":
-    HTTPServer(("0.0.0.0",9191),Handler).serve_forever()
+    with HTTPServer(("0.0.0.0",9191),Handler) as server:
+        def stop(signum, frame):
+            threading.Thread(target=server.shutdown, daemon=True).start()
+        signal.signal(signal.SIGTERM, stop)
+        server.serve_forever()

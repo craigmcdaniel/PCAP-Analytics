@@ -1,5 +1,6 @@
 import json
 import queue
+import signal
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -122,4 +123,9 @@ def main():
             record["error"] = "interrupted"
             save(record)
     threading.Thread(target=worker,daemon=True).start()
-    ThreadingHTTPServer(("0.0.0.0",PORT),Handler).serve_forever()
+    with ThreadingHTTPServer(("0.0.0.0",PORT),Handler) as server:
+        def stop(signum, frame):
+            threading.Thread(target=server.shutdown, daemon=True).start()
+        signal.signal(signal.SIGTERM, stop)
+        server.serve_forever()
+        jobs.join()

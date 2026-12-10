@@ -1,0 +1,16 @@
+description: On-demand PCAP analytics stack lifecycle
+type: chain
+shell: cmd
+working_dir: G:\Projects\PCAP-Analytics
+overlap_policy: skip
+max_clean_up_time_sec: 90
+steps:
+  - id: start
+    run: docker compose -p thoth-pcap up -d --no-build
+  - id: readiness
+    run: powershell.exe -NoProfile -NonInteractive -File G:\ChatOps\dagu\Invoke-PcapLifecycle.ps1 -Action Ready
+  - id: processing_stub
+    run: echo Processing placeholder - no capture or ingestion performed
+handler_on:
+  exit:
+    run: powershell.exe -NoProfile -NonInteractive -File G:\ChatOps\dagu\Invoke-PcapLifecycle.ps1 -Action Stop
