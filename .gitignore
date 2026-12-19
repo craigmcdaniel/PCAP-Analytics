@@ -37,3 +37,7 @@ data/
 .env
 *.vhdx
 !tests/fixtures/.gitkeep
+
+# Locally generated qualification image archives are delivered outside Git.
+qualification/**/*.tar
+qualification/*.tar
