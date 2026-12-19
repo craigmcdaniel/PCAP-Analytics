@@ -1,0 +1,15 @@
+{
+  "daguVersion": "2.28.1",
+  "workflow": "osiris-dagu-synthetic.yaml",
+  "runId": "035HDtR4LxWTr8dUFPznja",
+  "status": "succeeded",
+  "durationSeconds": 13.5,
+  "assertionsPassed": 32,
+  "assertionsFailed": 0,
+  "skipped": 0,
+  "fixture": "synthetic-two-arp",
+  "capturesProcessed": 2,
+  "networkMode": "none",
+  "candidateTshark": "4.6.11",
+  "notes": "Test-only Dagu home, harness image and named volume. No operational DAGs or captures used."
+}

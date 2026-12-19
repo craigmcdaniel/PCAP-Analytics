@@ -1,0 +1,5 @@
+Dagu v2.28.1 synthetic workflow completed successfully.
+Run status: succeeded. Runtime: 13.5 seconds.
+Assertions: 32 passed, 0 failed, 0 skipped.
+Fixture: synthetic-two-arp. Network: none.
+This sanitized summary omits local profile and workspace paths.

@@ -1,0 +1,10 @@
+Read-only root filesystem container test
+Candidate: osiris:qualification-rh01-final-a
+Network: none
+Capabilities: all dropped
+Security option: no-new-privileges
+Root filesystem: read-only
+Writable paths: bounded tmpfs at /data and /tmp
+Health: healthy
+Graceful docker stop: 0.519 seconds
+Exit code: 0

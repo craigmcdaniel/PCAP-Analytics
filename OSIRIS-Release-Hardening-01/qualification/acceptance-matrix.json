@@ -1,0 +1,30 @@
+{
+  "sourceCheckpoint": "976f5e7ccff17af0f781135b3eddfd4cc210c5d5",
+  "tests": [
+    {"id":"RH-01","status":"PASS","evidence":"6 existing scripts passed, 0 failed, 0 skipped."},
+    {"id":"RH-02","status":"PASS","evidence":"Synthetic valid, empty, malformed, repeated and schema checks passed."},
+    {"id":"RH-03","status":"PASS","evidence":"Synthetic input SHA-256 unchanged after processing."},
+    {"id":"RH-04","status":"PASS","evidence":"Output and manifest persisted on mounted data and across API restart."},
+    {"id":"RH-05","status":"PASS","evidence":"Offline container network had loopback only."},
+    {"id":"RH-06","status":"PASS","evidence":"SIGTERM completed with exit code 0."},
+    {"id":"RH-07","status":"BLOCKED","evidence":"Internal host/path references remain in tracked files; PNG OCR/metadata review unavailable."},
+    {"id":"RH-08","status":"BLOCKED","evidence":"49 available commits scanned; historical internal host/path references found. History remediation not authorized."},
+    {"id":"RH-09","status":"PASS","evidence":"Synthetic sentinel test confirmed build-context allowlist excluded environment, capture, test, qualification and Git metadata."},
+    {"id":"RH-10","status":"PASS","evidence":"Candidate contains TShark 4.6.11; previous image unchanged."},
+    {"id":"RH-11","status":"PARTIAL","evidence":"Python base pinned by digest and TShark version pinned; transitive APK versions float after apk upgrade."},
+    {"id":"RH-12","status":"PARTIAL","evidence":"Final clean build comparison after committed source is pending."},
+    {"id":"RH-13","status":"PASS","evidence":"SPDX JSON and CycloneDX JSON generated from actual candidate."},
+    {"id":"RH-14","status":"PASS","evidence":"Trivy 0.77.0 reported zero package vulnerabilities in final scan; rescan before release."},
+    {"id":"RH-15","status":"PASS","evidence":"Non-root pcap account; network-none, cap-drop-all and no-new-privileges regression containers."},
+    {"id":"RH-16","status":"PASS","evidence":"Existing Compose binds API to loopback; image does not publish a host port."},
+    {"id":"RH-17","status":"PARTIAL","evidence":"Storage separation documented; product quotas and retention enforcement are not implemented."},
+    {"id":"RH-18","status":"PASS","evidence":"Dagu 2.28.1 synthetic run succeeded with 32/32 assertions."},
+    {"id":"RH-19","status":"DEFERRED","evidence":"Operational capture execution requires separate authorization."},
+    {"id":"RH-20","status":"BLOCKED","evidence":"Project license remains undecided; dependency redistribution needs owner/legal disposition."},
+    {"id":"RH-21","status":"PARTIAL","evidence":"Proposed workflow defaults to no publication; workflow not executed and requires pin/security review."},
+    {"id":"RH-22","status":"PARTIAL","evidence":"Final package checksums will be generated at packaging."},
+    {"id":"RH-23","status":"PASS","evidence":"Synthetic captures of 2, 1,000 and 10,000 packets measured in isolated container."},
+    {"id":"RH-24","status":"PARTIAL","evidence":"Local branch has pending changes; final commit and clean tree are pending."},
+    {"id":"RH-25","status":"DEFERRED","evidence":"Independent review has not occurred."}
+  ]
+}

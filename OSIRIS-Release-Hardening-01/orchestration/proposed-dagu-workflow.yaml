@@ -1,0 +1,29 @@
+type: chain
+description: Isolated synthetic OSIRIS container qualification using the candidate image
+params:
+  - name: fixture
+    type: string
+    enum: [synthetic-two-arp]
+    default: synthetic-two-arp
+steps:
+  - id: run_synthetic_qualification
+    action: docker.run
+    with:
+      image: osiris-rh01-dagu-harness:local
+      pull: never
+      command: python3 /tests/qualification.py
+      volumes:
+        - osiris-rh01-dagu-data:/data
+      container:
+        Env:
+          - PYTHONPATH=/app
+          - OSIRIS_FIXTURE=${params.fixture}
+      host:
+        NetworkMode: none
+        CapDrop:
+          - ALL
+        SecurityOpt:
+          - no-new-privileges
+        Memory: 1073741824
+        NanoCpus: 1000000000
+      auto_remove: true

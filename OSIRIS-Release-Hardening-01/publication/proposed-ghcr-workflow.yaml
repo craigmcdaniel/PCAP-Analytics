@@ -1,0 +1,70 @@
+name: Proposed OSIRIS GHCR candidate (disabled by default)
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Explicit release-manager approval to publish the reviewed candidate
+        required: true
+        type: boolean
+        default: false
+      version:
+        description: Owner-approved version string
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout reviewed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Run source tests
+        run: |
+          python -m unittest discover -s tests
+          python -m compileall -q processor pcap-processor.py
+      - name: Build candidate and SBOM attestation without publishing
+        run: |
+          docker buildx build --pull --sbom=true --provenance=mode=max --load --tag osiris:qualification .
+          docker image inspect osiris:qualification
+      - name: Scan image
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --scanners vuln --severity CRITICAL,HIGH --exit-code 1 osiris:qualification
+
+  publish:
+    needs: qualify
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish == true && startsWith(github.ref, 'refs/tags/') }}
+    runs-on: ubuntu-latest
+    environment: osiris-release-approval
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    steps:
+      - name: Checkout immutable reviewed tag
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Verify release tag and version
+        shell: bash
+        run: |
+          test "$GITHUB_REF_TYPE" = tag
+          test "$GITHUB_REF_NAME" = "${{ inputs.version }}"
+      - name: Login to GHCR
+        uses: docker/login-action@65b78e6e13532edd9afa3aa52ac7964289d1a9c1 # pinned from GitHub package-publishing guidance
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and publish approved tag
+        shell: bash
+        run: |
+          docker buildx build --pull --sbom=true --provenance=mode=max --push \
+            --tag "ghcr.io/craigmcdaniel/osiris:${{ inputs.version }}" \
+            --label "org.opencontainers.image.source=https://github.com/craigmcdaniel/PCAP-Analytics" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.version=${{ inputs.version }}" .

@@ -1,0 +1,6 @@
+# Default processor-image build context allowlist. No captures, local config, Git data, tests or reports.
+**
+!Dockerfile
+!pcap-processor.py
+!processor/
+!processor/*.py

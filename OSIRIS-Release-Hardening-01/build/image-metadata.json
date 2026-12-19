@@ -1,0 +1,16 @@
+{
+  "candidateTag": "osiris:qualification-rh01-final-a",
+  "imageId": "sha256:49414d486191f1a4f48ba4f94743e4a36bcca5b7d018243c565c451a603d2e5a",
+  "platform": "linux/amd64",
+  "imageSizeBytes": 57782585,
+  "user": "pcap (uid 101, gid 103)",
+  "python": "3.13.18",
+  "tshark": "4.6.11 (6e5b8c991052)",
+  "base": "python:3.13-alpine pinned by digest",
+  "tsharkApk": "4.6.11-r0",
+  "portsPublishedByImage": false,
+  "healthcheck": "GET http://127.0.0.1:9190/health",
+  "runtimePip": false,
+  "sourceCheckpoint": "976f5e7ccff17af0f781135b3eddfd4cc210c5d5",
+  "note": "This is an interim local image before the final source commit and labeled two-build reproducibility check."
+}

@@ -1,0 +1,13 @@
+{
+  "buildCommand": "docker build --pull --no-cache --tag osiris:qualification-rh01-final-a .",
+  "buildPlatform": "linux/amd64",
+  "dockerEngine": "28.1.1",
+  "buildx": "0.23.0-desktop.1",
+  "sourceCheckpoint": "976f5e7ccff17af0f781135b3eddfd4cc210c5d5",
+  "baseDigestPinned": true,
+  "tsharkVersionConstrained": "4.6.11-r0",
+  "candidateImageId": "sha256:49414d486191f1a4f48ba4f94743e4a36bcca5b7d018243c565c451a603d2e5a",
+  "sizeBytes": 57782585,
+  "reproducibility": "Two independent clean builds after final commit not yet performed.",
+  "publication": "Not performed"
+}

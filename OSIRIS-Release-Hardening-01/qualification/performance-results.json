@@ -1,0 +1,10 @@
+{
+  "image": "osiris:qualification-rh01-final-a",
+  "limits": {"memory": "1 GiB", "cpu": "1 core", "network": "none"},
+  "measurements": [
+    {"packets":2,"inputBytes":140,"normalizedOutputBytes":814,"processingSeconds":0.496993,"pythonPeakRssKiB":15420,"resultValid":true},
+    {"packets":1000,"inputBytes":58024,"normalizedOutputBytes":411893,"processingSeconds":0.200680,"pythonPeakRssKiB":15420,"resultValid":true},
+    {"packets":10000,"inputBytes":580024,"normalizedOutputBytes":4138894,"processingSeconds":0.564061,"pythonPeakRssKiB":15420,"resultValid":true}
+  ],
+  "methodology": "Direct processor pipeline in a disposable container; startup excluded. Python max RSS excludes child TShark peak. Results are synthetic and are not production capacity estimates."
+}

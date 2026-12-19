@@ -1,0 +1,26 @@
+{
+  "historicalQualificationPackageSha256": "400c4a8b82debf35fb52749e54e81178ff9a821944c026c6cbadedb7f8341e29",
+  "historicalBaseline": {
+    "existingScriptsPassed": 6,
+    "existingScriptsFailed": 0,
+    "focusedSyntheticPassed": 32,
+    "focusedSyntheticFailed": 0,
+    "daguSynthetic": "historically reported success",
+    "limitations": "Historical report was treated as reference only; fresh qualification was rerun in this assignment."
+  },
+  "freshRegressionBaseline": {
+    "tests": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 10.187,
+    "perScriptSeconds": {
+      "test_synthetic": 1.058,
+      "test_conversations": 0.702,
+      "test_http": 0.768,
+      "test_temporal": 0.666,
+      "test_api": 6.312,
+      "test_historical": 0.652
+    }
+  }
+}

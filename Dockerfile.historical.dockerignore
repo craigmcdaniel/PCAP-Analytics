@@ -1,0 +1,5 @@
+# Separate allowlist for the independently built historical-query image.
+**
+!Dockerfile.historical
+!historical.py
+!historical_api.py

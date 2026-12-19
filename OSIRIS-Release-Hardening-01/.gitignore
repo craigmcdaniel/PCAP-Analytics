@@ -1,0 +1,2 @@
+# Large local OCI archive is delivered in the external qualification ZIP, not committed.
+build/*.tar
