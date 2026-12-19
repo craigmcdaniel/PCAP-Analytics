@@ -41,3 +41,7 @@ data/
 # Locally generated qualification image archives are delivered outside Git.
 qualification/**/*.tar
 qualification/*.tar
+
+# Local worker execution records
+WORKER-*-STATUS.json
+WORKER-*-EXECUTION.log

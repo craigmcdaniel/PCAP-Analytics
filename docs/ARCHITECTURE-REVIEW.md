@@ -1,7 +1,7 @@
 # Architectural review — 2026-12-05
 
 ## Verified
-Upstream baseline 9fba59f; local pcap-scaffold branch. Docker server 28.1.1 responds; WSL lists Ubuntu and docker-desktop. Native TShark/Zeek not discovered on PATH (container/WSL availability unverified). H:\PCAP-Analytics does not yet exist. No application deployed or tested.
+Upstream baseline 9fba59f; local pcap-scaffold branch. Docker server 28.1.1 responds; WSL lists Ubuntu and docker-desktop. Native TShark/Zeek not discovered on PATH (container/WSL availability unverified). C:\work\example does not yet exist. No application deployed or tested.
 
 ## Findings
 - High: legacy installer and lifecycle scripts still target weather paths; do not execute until reviewed.

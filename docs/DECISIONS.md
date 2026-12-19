@@ -1,6 +1,6 @@
-﻿# Architecture decisions
+# Architecture decisions
 
-- ADR-001 Accepted: derive from THOTH Weather rather than rebuild infrastructure.
+- ADR-001 Accepted: derive from collector.example Weather rather than rebuild infrastructure.
 - ADR-002 Accepted: remove weather workload; PCAP becomes primary workload.
 - ADR-003 Accepted: initial upload ceiling 50 MB; proposed exact interpretation 50,000,000 bytes.
 - ADR-004 Proposed: preserve original timestamps and immutable source hashes.

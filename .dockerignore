@@ -1,6 +1,9 @@
 # Default processor-image build context allowlist. No captures, local config, Git data, tests or reports.
 **
 !Dockerfile
-!pcap-processor.py
-!processor/
-!processor/*.py
+!apk-packages.lock.json
+!app/
+!app/**
+!scripts/
+!scripts/install-locked-apks.py
+!scripts/normalize-image-timestamps.py

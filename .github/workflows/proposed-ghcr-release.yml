@@ -25,6 +25,10 @@ jobs:
     steps:
       - name: Checkout reviewed source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate release version input
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: python3 scripts/validate_release_version.py
       - name: Build candidate with SBOM and provenance metadata
         run: |
           docker buildx build --pull --sbom=true --provenance=mode=max --load --tag osiris:qualification .
@@ -44,7 +48,7 @@ jobs:
           docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges --memory 1g --cpus 1.0 --mount "type=bind,source=$tests,target=/tests,readonly" --entrypoint python osiris:history-ci /tests/test_historical.py
       - name: Scan candidate
         run: |
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --scanners vuln --severity CRITICAL,HIGH --exit-code 1 osiris:qualification
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 image --scanners vuln --severity CRITICAL,HIGH --exit-code 1 osiris:qualification
       - name: Save qualified image
         run: |
           docker save osiris:qualification -o osiris-image.tar
@@ -61,9 +65,12 @@ jobs:
 
   publish:
     needs: qualify
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish == true && startsWith(github.ref, 'refs/tags/') }}
+    # Hard-disabled until the repository owner approves publication in a separate reviewed change.
+    if: ${{ false && github.event_name == 'workflow_dispatch' && inputs.publish == true && startsWith(github.ref, 'refs/tags/') }}
     runs-on: ubuntu-latest
     environment: osiris-release-approval
+    env:
+      RELEASE_VERSION: ${{ inputs.version }}
     permissions:
       contents: read
       packages: write
@@ -73,15 +80,18 @@ jobs:
         with:
           name: osiris-qualified-image
       - name: Verify image archive checksum and release ref
+        env:
+          OSIRIS_REQUIRE_TAG_MATCH: "1"
         shell: bash
         run: |
           sha256sum --check osiris-image.tar.sha256
           test "$GITHUB_REF_TYPE" = tag
-          test "$GITHUB_REF_NAME" = "${{ inputs.version }}"
+          test "$GITHUB_REF_NAME" = "$RELEASE_VERSION"
+          python3 scripts/validate_release_version.py
       - name: Load and tag qualified image
         run: |
           docker load -i osiris-image.tar
-          docker tag osiris:qualification "ghcr.io/craigmcdaniel/osiris:${{ inputs.version }}"
+          docker tag osiris:qualification "ghcr.io/craigmcdaniel/osiris:$RELEASE_VERSION"
       - name: Login to GHCR
         uses: docker/login-action@65b78e6e13532edd9afa3aa52ac7964289d1a9c1 # pinned from GitHub package-publishing guidance
         with:
@@ -89,4 +99,4 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish only after both gates
-        run: docker push "ghcr.io/craigmcdaniel/osiris:${{ inputs.version }}"
+        run: docker push "ghcr.io/craigmcdaniel/osiris:$RELEASE_VERSION"

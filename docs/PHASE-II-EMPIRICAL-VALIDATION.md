@@ -1,6 +1,6 @@
 # Phase II empirical validation — 2026-12-05
 
-Base checkpoint 5202a41d9541cced9d25ff343770129e6bf01b79 verified local/remote, clean before work. All three devices online; THOTH Node-RED container healthy, LAN HTTP 200, zero restarts (flows not tested).
+Base checkpoint 5202a41d9541cced9d25ff343770129e6bf01b79 verified local/remote, clean before work. All three devices online; collector.example Node-RED container healthy, LAN HTTP 200, zero restarts (flows not tested).
 
 ## Results
 All three fixture hashes checked against acquisition manifests; stored hashes checked by validation script for 25000 and 49000; 5000 previously verified. Existing ingestion found by hash; no duplicate upload on retry.

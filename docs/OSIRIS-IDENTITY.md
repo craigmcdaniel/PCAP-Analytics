@@ -2,11 +2,11 @@
 
 **Adopted:** 2026-12-05
 
-**Prior project identity:** THOTH PCAP Analytics
+**Prior project identity:** collector.example PCAP Analytics
 
 **Expansion:** Observational System for Indexed Reconstruction of Internet Sessions.
 
-OSIRIS reconstructs network activity from authorized offline packet captures with original frame provenance. THOTH Weather is its upstream engineering ancestor, not a renamed project. THOTH Prime remains an independent observability environment. TMI (Temporal Memory Index) is a separate research project for optional temporal evidence acquisition; its generic acquisition appliance and OSIRIS anchor integration are proposed, not completed.
+OSIRIS reconstructs network activity from authorized offline packet captures with original frame provenance. collector.example Weather is its upstream engineering ancestor, not a renamed project. collector.example Prime remains an independent observability environment. TMI (Temporal Memory Index) is a separate research project for optional temporal evidence acquisition; its generic acquisition appliance and OSIRIS anchor integration are proposed, not completed.
 
 ## Compatibility inventory
 
@@ -15,9 +15,9 @@ OSIRIS reconstructs network activity from authorized offline packet captures wit
 | README, current charter, architecture, roadmap, decisions | OSIRIS identity |
 | Grafana dashboard display titles and their historical generators | OSIRIS identity; existing dashboard UIDs and filenames retained |
 | Grafana provider name and datasource name/UID | Retain existing values to avoid reprovisioning conflicts |
-| Compose project, container names, image tags | Retain thoth-pcap and thoth-pcap-history identifiers |
+| Compose project, container names, image tags | Retain collector.example-pcap and collector.example-pcap-history identifiers |
 | Prometheus metric names and labels | Unchanged |
-| Elasticsearch indices and Kibana saved objects | Retain thoth-pcap-* names, IDs and existing references |
+| Elasticsearch indices and Kibana saved objects | Retain collector.example-pcap-* names, IDs and existing references |
 | Capture UUIDs, hashes, schema, original timestamps | Unchanged |
 | Local source and data paths | Retain existing PCAP-Analytics directories |
 | GitHub repository and default branch | Retain PCAP-Analytics and pcap-scaffold for this checkpoint |

@@ -4,7 +4,7 @@
 
 Project branding adopted; no new binary release, runtime namespace migration or installer validation claimed. See [identity decision](docs/OSIRIS-IDENTITY.md).
 
-## Inherited THOTH Weather release history
+## Inherited collector.example Weather release history
 
 The versioned entries below belong to the upstream weather appliance, not to an OSIRIS release.
 
@@ -66,7 +66,7 @@ Usability and packaging polish.
 - Preserved visible SHA-256 verification.
 - Added README documentation.
 - Added release notes.
-- Moved developer release archives outside /opt/thoth-weather.
+- Moved developer release archives outside /opt/collector.example-weather.
 - Release archives now survive appliance full-unmount.
 - Recreated the automated release builder.
 

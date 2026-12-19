@@ -18,7 +18,7 @@ From PowerShell in the development checkout:
     git status --short --branch
     git show --stat --oneline HEAD
     .\scripts\build-candidate.ps1 -Tag osiris:review -Version 0.1.0-dev-review
-    .\scripts\test-all.ps1 -ProcessorImage osiris:review -HistoricalImage thoth-pcap-history:0.1-dev -ResultsPath .\qualification\review-results.json
+    .\scripts\test-all.ps1 -ProcessorImage osiris:review -HistoricalImage collector.example-pcap-history:0.1-dev -ResultsPath .\qualification\review-results.json
     docker run --rm --network none --entrypoint tshark osiris:review --version
 
 The tested Docker Desktop installation can expose a Buildx provenance-index tag that is runnable while `docker image inspect <tag>` fails. The updated scripts resolve the local tag to its immutable image ID before inspection. Review that behavior in the scripts. This was a harness compatibility issue, not a processor test failure.

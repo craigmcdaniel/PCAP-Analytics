@@ -1,0 +1,787 @@
+{
+  "schemaVersion": 1,
+  "sourceBase": "python:3.13-alpine@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e",
+  "sourceCandidate": "osiris:rh01-repro-b",
+  "repositories": [
+    "https://cdn.alpinelinux.org/v3.25/main",
+    "https://cdn.alpinelinux.org/v3.25/community"
+  ],
+  "packages": [
+    {
+      "name": ".python-rundeps",
+      "version": "20261216.025242",
+      "architecture": "noarch",
+      "checksum": "Q1RCiZBwVmfranYKRqLmjJAsrAVyA="
+    },
+    {
+      "name": "alpine-baselayout",
+      "version": "3.8.0-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1fxg/t+GqwBxHOPY6LeAUU2u7fNI="
+    },
+    {
+      "name": "alpine-baselayout-data",
+      "version": "3.8.0-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1g+VjkMb0zFtt7b4/WzaSolH3rdo="
+    },
+    {
+      "name": "alpine-keys",
+      "version": "2.6-r0",
+      "architecture": "x86_64",
+      "checksum": "Q11s9gbLftwihYvzYEEaIBC4jXbeY="
+    },
+    {
+      "name": "alpine-release",
+      "version": "3.25.1-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1FY8KIsuboI9CUr7nj43mDWxGCjQ="
+    },
+    {
+      "name": "apk-tools",
+      "version": "3.0.13-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1HJjCc0TgCaH1B8MrSLYTirZ0IUc="
+    },
+    {
+      "name": "brotli-libs",
+      "version": "1.2.1-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1mH0TbEV1NEqsnM8lMT2OfTabimM="
+    },
+    {
+      "name": "busybox",
+      "version": "1.38.0-r13",
+      "architecture": "x86_64",
+      "checksum": "Q1WsTQpK2oadSZMeBMM/nYCq+iZBo="
+    },
+    {
+      "name": "busybox-binsh",
+      "version": "1.38.0-r13",
+      "architecture": "x86_64",
+      "checksum": "Q1OScDrVcOQVjRnzLwt2I8y4Qpius="
+    },
+    {
+      "name": "c-ares",
+      "version": "1.34.9-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1KwZm7N8qYJFSDnFelYN2Mb/MOz0="
+    },
+    {
+      "name": "ca-certificates",
+      "version": "20261020-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1OJW/1NoHGX+JQJzVvsbbckZQvB8="
+    },
+    {
+      "name": "ca-certificates-bundle",
+      "version": "20261020-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1aBKfNNh3rvkqGkksdsyLXQ1x7vQ="
+    },
+    {
+      "name": "gdbm",
+      "version": "1.26-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1OewtfvtbRHP1l0Nbh449jUuXPEo="
+    },
+    {
+      "name": "glib",
+      "version": "2.90.2-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1IgKtNirDVeIx+aP9y2jD1MJRW0A="
+    },
+    {
+      "name": "gmp",
+      "version": "6.3.0-r4",
+      "architecture": "x86_64",
+      "checksum": "Q10g0693KF+ZRrrS7S1eZAIY3P+nw="
+    },
+    {
+      "name": "gnutls",
+      "version": "3.8.14-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1Zp9GqGf1FSMU7nnQLcwpibPjXKM="
+    },
+    {
+      "name": "keyutils-libs",
+      "version": "1.6.3-r4",
+      "architecture": "x86_64",
+      "checksum": "Q1KRZ0gS+lnWwf9vW+r++87ckARK4="
+    },
+    {
+      "name": "krb5-conf",
+      "version": "1.0-r2",
+      "architecture": "x86_64",
+      "checksum": "Q1TOnm/Rp6uDHFaSzxJH/BrA3ksvA="
+    },
+    {
+      "name": "krb5-libs",
+      "version": "1.22.4-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1f+SXIY1CMaQIL/9JgE94YGRJdSU="
+    },
+    {
+      "name": "libapk",
+      "version": "3.0.13-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1x5X3hJn0a2ONzFSuiHqJamntLIM="
+    },
+    {
+      "name": "libblkid",
+      "version": "2.42.4-r3",
+      "architecture": "x86_64",
+      "checksum": "Q1NomBfrGyMzWUOGeiAy7azPJCHyk="
+    },
+    {
+      "name": "libbz2",
+      "version": "1.0.8-r6",
+      "architecture": "x86_64",
+      "checksum": "Q17jez3L1rPVPlqugs55zWAm9Vo+M="
+    },
+    {
+      "name": "libcap2",
+      "version": "2.78-r1",
+      "architecture": "x86_64",
+      "checksum": "Q1bjmq2o+WYH+sUB8DpmeI8LQ1Xb0="
+    },
+    {
+      "name": "libcom_err",
+      "version": "1.47.4-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1YEzzYdooGAJ8tCoEJ03XUEAMukw="
+    },
+    {
+      "name": "libcrypto3",
+      "version": "3.5.10-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1Rl8HLZ7bLqezeWb6m5/VnkRL9yg="
+    },
+    {
+      "name": "libeconf",
+      "version": "0.8.8-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1C9+Z4wp+z06qBauvLiCudLuSMHY="
+    },
+    {
+      "name": "libffi",
+      "version": "3.8.3-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1pr68Uhasa53e8dI8s8RU9K8LrV8="
+    },
+    {
+      "name": "libgcrypt",
+      "version": "1.12.4-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1/AMx9ECnhMTe3pXquLlO361VBG0="
+    },
+    {
+      "name": "libgpg-error",
+      "version": "1.61-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1rrrSHSxh774rcwdJIIWJml/NCow="
+    },
+    {
+      "name": "libidn2",
+      "version": "2.3.8-r0",
+      "architecture": "x86_64",
+      "checksum": "Q19XNnliRsQbICAIl5HVh+vz6kC5E="
+    },
+    {
+      "name": "libintl",
+      "version": "1.0-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1sfrp/heZ1FAjcD0ssIF4RZOcsjM="
+    },
+    {
+      "name": "libmaxminddb-libs",
+      "version": "1.13.3-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1sFY3w3ttwQGuHjqc4A8M5gh2n3E="
+    },
+    {
+      "name": "libmount",
+      "version": "2.42.4-r3",
+      "architecture": "x86_64",
+      "checksum": "Q1KB0tE8nVDaWDKuwt8nJOYysbP9U="
+    },
+    {
+      "name": "libncursesw",
+      "version": "6.6_p20261114-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1qMVIefLJLClRbAc2Fl92bQY9P5M="
+    },
+    {
+      "name": "libnl3",
+      "version": "3.12.0-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1HCB3GmrLTrS2Cr25trCIPeHT0co="
+    },
+    {
+      "name": "libpanelw",
+      "version": "6.6_p20261114-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1Zm1foFvkiX2akzFfCUASBPxx6sI="
+    },
+    {
+      "name": "libpcap",
+      "version": "1.11.1-r0",
+      "architecture": "x86_64",
+      "checksum": "Q143BN01E1aduQpHdsdc6JzWJoeRs="
+    },
+    {
+      "name": "libsmi",
+      "version": "0.5.0-r5",
+      "architecture": "x86_64",
+      "checksum": "Q16Ob5A/Jsb9Dv6gS14WnIxcDEt10="
+    },
+    {
+      "name": "libssh",
+      "version": "0.12.2-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1E9pd/toGkIhCMtcyB+0l7bAokV0="
+    },
+    {
+      "name": "libssl3",
+      "version": "3.5.10-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1wi6e9Q2jwjyj9+MqJa30O2rHtO8="
+    },
+    {
+      "name": "libtasn1",
+      "version": "4.21.0-r1",
+      "architecture": "x86_64",
+      "checksum": "Q10ZDA4FkOb+EeFUNCbNnC/t1k4YU="
+    },
+    {
+      "name": "libunistring",
+      "version": "1.4.2-r0",
+      "architecture": "x86_64",
+      "checksum": "Q17IPWekfP1gO9sihqgljokTleWYg="
+    },
+    {
+      "name": "libuuid",
+      "version": "2.42.4-r3",
+      "architecture": "x86_64",
+      "checksum": "Q1bgpzqLcOUZdyvPWIkbmGQHKnUkA="
+    },
+    {
+      "name": "libverto",
+      "version": "0.3.2-r2",
+      "architecture": "x86_64",
+      "checksum": "Q1Kv7I6EqC64nPQnGDEIWSD146nn4="
+    },
+    {
+      "name": "libxml2",
+      "version": "2.13.9-r5",
+      "architecture": "x86_64",
+      "checksum": "Q1qbrIPdqwlG4m6nqfzpYBhHWlnSQ="
+    },
+    {
+      "name": "lua5.4-libs",
+      "version": "5.4.9-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1OikKhJMWweesHJa/5A0p7UeSE9E="
+    },
+    {
+      "name": "lz4-libs",
+      "version": "1.10.0-r1",
+      "architecture": "x86_64",
+      "checksum": "Q1ciT7yY0vuip2mKCvsRv60I7rCOc="
+    },
+    {
+      "name": "musl",
+      "version": "1.2.6-r7",
+      "architecture": "x86_64",
+      "checksum": "Q1VPLhJlEs16glt3PVwsn8AmZb1OI="
+    },
+    {
+      "name": "musl-utils",
+      "version": "1.2.6-r7",
+      "architecture": "x86_64",
+      "checksum": "Q1PqA0zPLDOpESxGDH2/VujEtCBx4="
+    },
+    {
+      "name": "ncurses-terminfo-base",
+      "version": "6.6_p20261114-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1dPwbu3E1PN3ztLWIZ4c7pQMpcc4="
+    },
+    {
+      "name": "nettle",
+      "version": "3.10.2-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1IJslxQwj+yJKCB1oH3LYLtOTrxo="
+    },
+    {
+      "name": "nghttp2-libs",
+      "version": "1.71.0-r0",
+      "architecture": "x86_64",
+      "checksum": "Q14tOPbn7xOcxKUjN/TZk7/R2n5mk="
+    },
+    {
+      "name": "p11-kit",
+      "version": "0.26.2-r1",
+      "architecture": "x86_64",
+      "checksum": "Q1lSE5i75Bbl+iePRH06GhB9Zs6vs="
+    },
+    {
+      "name": "pcre2",
+      "version": "10.49-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1pmf5g0l2o6EZsxreQBbEM8HcMdE="
+    },
+    {
+      "name": "readline",
+      "version": "8.3.3-r1",
+      "architecture": "x86_64",
+      "checksum": "Q1fZ5oe3fG9anq9fIAVU+ZkQG68EQ="
+    },
+    {
+      "name": "scanelf",
+      "version": "1.3.11-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1th6zC9Qgn66izg3QK0LyfAHBDnY="
+    },
+    {
+      "name": "speexdsp",
+      "version": "1.2.1-r2",
+      "architecture": "x86_64",
+      "checksum": "Q1oddzQ+0aJ1glI6dW2Y/7hoc11Jk="
+    },
+    {
+      "name": "sqlite-libs",
+      "version": "3.54.1-r1",
+      "architecture": "x86_64",
+      "checksum": "Q15LPCagr7Jg8ZFyTwQ2ytnlWh4Yo="
+    },
+    {
+      "name": "ssl_client",
+      "version": "1.38.0-r13",
+      "architecture": "x86_64",
+      "checksum": "Q1H6mJxzzOUEOThe3t5S4hJaPqwhM="
+    },
+    {
+      "name": "tshark",
+      "version": "4.6.11-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1gjQyQiLozQa9fpNgabAe61kSMiQ="
+    },
+    {
+      "name": "tzdata",
+      "version": "2026f-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1JzZRnBPEGt14rIQs6bAQ1KB6/0g="
+    },
+    {
+      "name": "wireshark-common",
+      "version": "4.6.11-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1K2RKB3Wf5kCn7yARWc7ly0zxZcQ="
+    },
+    {
+      "name": "xz-libs",
+      "version": "5.8.5-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1mb7ge1uzPphN7Akijc4BpdE6c5c="
+    },
+    {
+      "name": "zlib",
+      "version": "1.4-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1qDG2JUDatFRrLWszVx3sU+o38Qo="
+    },
+    {
+      "name": "zstd-libs",
+      "version": "1.6.0-r1",
+      "architecture": "x86_64",
+      "checksum": "Q1xAf7IAeC1zZIkfAy65PIhqXAOfA="
+    }
+  ],
+  "installPackages": [
+    {
+      "name": "alpine-baselayout",
+      "version": "3.8.0-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1fxg/t+GqwBxHOPY6LeAUU2u7fNI="
+    },
+    {
+      "name": "alpine-baselayout-data",
+      "version": "3.8.0-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1g+VjkMb0zFtt7b4/WzaSolH3rdo="
+    },
+    {
+      "name": "alpine-keys",
+      "version": "2.6-r0",
+      "architecture": "x86_64",
+      "checksum": "Q11s9gbLftwihYvzYEEaIBC4jXbeY="
+    },
+    {
+      "name": "alpine-release",
+      "version": "3.25.1-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1FY8KIsuboI9CUr7nj43mDWxGCjQ="
+    },
+    {
+      "name": "apk-tools",
+      "version": "3.0.13-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1HJjCc0TgCaH1B8MrSLYTirZ0IUc="
+    },
+    {
+      "name": "brotli-libs",
+      "version": "1.2.1-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1mH0TbEV1NEqsnM8lMT2OfTabimM="
+    },
+    {
+      "name": "busybox",
+      "version": "1.38.0-r13",
+      "architecture": "x86_64",
+      "checksum": "Q1WsTQpK2oadSZMeBMM/nYCq+iZBo="
+    },
+    {
+      "name": "busybox-binsh",
+      "version": "1.38.0-r13",
+      "architecture": "x86_64",
+      "checksum": "Q1OScDrVcOQVjRnzLwt2I8y4Qpius="
+    },
+    {
+      "name": "c-ares",
+      "version": "1.34.9-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1KwZm7N8qYJFSDnFelYN2Mb/MOz0="
+    },
+    {
+      "name": "ca-certificates",
+      "version": "20261020-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1OJW/1NoHGX+JQJzVvsbbckZQvB8="
+    },
+    {
+      "name": "ca-certificates-bundle",
+      "version": "20261020-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1aBKfNNh3rvkqGkksdsyLXQ1x7vQ="
+    },
+    {
+      "name": "gdbm",
+      "version": "1.26-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1OewtfvtbRHP1l0Nbh449jUuXPEo="
+    },
+    {
+      "name": "glib",
+      "version": "2.90.2-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1IgKtNirDVeIx+aP9y2jD1MJRW0A="
+    },
+    {
+      "name": "gmp",
+      "version": "6.3.0-r4",
+      "architecture": "x86_64",
+      "checksum": "Q10g0693KF+ZRrrS7S1eZAIY3P+nw="
+    },
+    {
+      "name": "gnutls",
+      "version": "3.8.14-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1Zp9GqGf1FSMU7nnQLcwpibPjXKM="
+    },
+    {
+      "name": "keyutils-libs",
+      "version": "1.6.3-r4",
+      "architecture": "x86_64",
+      "checksum": "Q1KRZ0gS+lnWwf9vW+r++87ckARK4="
+    },
+    {
+      "name": "krb5-conf",
+      "version": "1.0-r2",
+      "architecture": "x86_64",
+      "checksum": "Q1TOnm/Rp6uDHFaSzxJH/BrA3ksvA="
+    },
+    {
+      "name": "krb5-libs",
+      "version": "1.22.4-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1f+SXIY1CMaQIL/9JgE94YGRJdSU="
+    },
+    {
+      "name": "libapk",
+      "version": "3.0.13-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1x5X3hJn0a2ONzFSuiHqJamntLIM="
+    },
+    {
+      "name": "libblkid",
+      "version": "2.42.4-r3",
+      "architecture": "x86_64",
+      "checksum": "Q1NomBfrGyMzWUOGeiAy7azPJCHyk="
+    },
+    {
+      "name": "libbz2",
+      "version": "1.0.8-r6",
+      "architecture": "x86_64",
+      "checksum": "Q17jez3L1rPVPlqugs55zWAm9Vo+M="
+    },
+    {
+      "name": "libcap2",
+      "version": "2.78-r1",
+      "architecture": "x86_64",
+      "checksum": "Q1bjmq2o+WYH+sUB8DpmeI8LQ1Xb0="
+    },
+    {
+      "name": "libcom_err",
+      "version": "1.47.4-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1YEzzYdooGAJ8tCoEJ03XUEAMukw="
+    },
+    {
+      "name": "libcrypto3",
+      "version": "3.5.10-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1Rl8HLZ7bLqezeWb6m5/VnkRL9yg="
+    },
+    {
+      "name": "libeconf",
+      "version": "0.8.8-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1C9+Z4wp+z06qBauvLiCudLuSMHY="
+    },
+    {
+      "name": "libffi",
+      "version": "3.8.3-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1pr68Uhasa53e8dI8s8RU9K8LrV8="
+    },
+    {
+      "name": "libgcrypt",
+      "version": "1.12.4-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1/AMx9ECnhMTe3pXquLlO361VBG0="
+    },
+    {
+      "name": "libgpg-error",
+      "version": "1.61-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1rrrSHSxh774rcwdJIIWJml/NCow="
+    },
+    {
+      "name": "libidn2",
+      "version": "2.3.8-r0",
+      "architecture": "x86_64",
+      "checksum": "Q19XNnliRsQbICAIl5HVh+vz6kC5E="
+    },
+    {
+      "name": "libintl",
+      "version": "1.0-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1sfrp/heZ1FAjcD0ssIF4RZOcsjM="
+    },
+    {
+      "name": "libmaxminddb-libs",
+      "version": "1.13.3-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1sFY3w3ttwQGuHjqc4A8M5gh2n3E="
+    },
+    {
+      "name": "libmount",
+      "version": "2.42.4-r3",
+      "architecture": "x86_64",
+      "checksum": "Q1KB0tE8nVDaWDKuwt8nJOYysbP9U="
+    },
+    {
+      "name": "libncursesw",
+      "version": "6.6_p20261114-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1qMVIefLJLClRbAc2Fl92bQY9P5M="
+    },
+    {
+      "name": "libnl3",
+      "version": "3.12.0-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1HCB3GmrLTrS2Cr25trCIPeHT0co="
+    },
+    {
+      "name": "libpanelw",
+      "version": "6.6_p20261114-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1Zm1foFvkiX2akzFfCUASBPxx6sI="
+    },
+    {
+      "name": "libpcap",
+      "version": "1.11.1-r0",
+      "architecture": "x86_64",
+      "checksum": "Q143BN01E1aduQpHdsdc6JzWJoeRs="
+    },
+    {
+      "name": "libsmi",
+      "version": "0.5.0-r5",
+      "architecture": "x86_64",
+      "checksum": "Q16Ob5A/Jsb9Dv6gS14WnIxcDEt10="
+    },
+    {
+      "name": "libssh",
+      "version": "0.12.2-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1E9pd/toGkIhCMtcyB+0l7bAokV0="
+    },
+    {
+      "name": "libssl3",
+      "version": "3.5.10-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1wi6e9Q2jwjyj9+MqJa30O2rHtO8="
+    },
+    {
+      "name": "libtasn1",
+      "version": "4.21.0-r1",
+      "architecture": "x86_64",
+      "checksum": "Q10ZDA4FkOb+EeFUNCbNnC/t1k4YU="
+    },
+    {
+      "name": "libunistring",
+      "version": "1.4.2-r0",
+      "architecture": "x86_64",
+      "checksum": "Q17IPWekfP1gO9sihqgljokTleWYg="
+    },
+    {
+      "name": "libuuid",
+      "version": "2.42.4-r3",
+      "architecture": "x86_64",
+      "checksum": "Q1bgpzqLcOUZdyvPWIkbmGQHKnUkA="
+    },
+    {
+      "name": "libverto",
+      "version": "0.3.2-r2",
+      "architecture": "x86_64",
+      "checksum": "Q1Kv7I6EqC64nPQnGDEIWSD146nn4="
+    },
+    {
+      "name": "libxml2",
+      "version": "2.13.9-r5",
+      "architecture": "x86_64",
+      "checksum": "Q1qbrIPdqwlG4m6nqfzpYBhHWlnSQ="
+    },
+    {
+      "name": "lua5.4-libs",
+      "version": "5.4.9-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1OikKhJMWweesHJa/5A0p7UeSE9E="
+    },
+    {
+      "name": "lz4-libs",
+      "version": "1.10.0-r1",
+      "architecture": "x86_64",
+      "checksum": "Q1ciT7yY0vuip2mKCvsRv60I7rCOc="
+    },
+    {
+      "name": "musl",
+      "version": "1.2.6-r7",
+      "architecture": "x86_64",
+      "checksum": "Q1VPLhJlEs16glt3PVwsn8AmZb1OI="
+    },
+    {
+      "name": "musl-utils",
+      "version": "1.2.6-r7",
+      "architecture": "x86_64",
+      "checksum": "Q1PqA0zPLDOpESxGDH2/VujEtCBx4="
+    },
+    {
+      "name": "ncurses-terminfo-base",
+      "version": "6.6_p20261114-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1dPwbu3E1PN3ztLWIZ4c7pQMpcc4="
+    },
+    {
+      "name": "nettle",
+      "version": "3.10.2-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1IJslxQwj+yJKCB1oH3LYLtOTrxo="
+    },
+    {
+      "name": "nghttp2-libs",
+      "version": "1.71.0-r0",
+      "architecture": "x86_64",
+      "checksum": "Q14tOPbn7xOcxKUjN/TZk7/R2n5mk="
+    },
+    {
+      "name": "p11-kit",
+      "version": "0.26.2-r1",
+      "architecture": "x86_64",
+      "checksum": "Q1lSE5i75Bbl+iePRH06GhB9Zs6vs="
+    },
+    {
+      "name": "pcre2",
+      "version": "10.49-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1pmf5g0l2o6EZsxreQBbEM8HcMdE="
+    },
+    {
+      "name": "readline",
+      "version": "8.3.3-r1",
+      "architecture": "x86_64",
+      "checksum": "Q1fZ5oe3fG9anq9fIAVU+ZkQG68EQ="
+    },
+    {
+      "name": "scanelf",
+      "version": "1.3.11-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1th6zC9Qgn66izg3QK0LyfAHBDnY="
+    },
+    {
+      "name": "speexdsp",
+      "version": "1.2.1-r2",
+      "architecture": "x86_64",
+      "checksum": "Q1oddzQ+0aJ1glI6dW2Y/7hoc11Jk="
+    },
+    {
+      "name": "sqlite-libs",
+      "version": "3.54.1-r1",
+      "architecture": "x86_64",
+      "checksum": "Q15LPCagr7Jg8ZFyTwQ2ytnlWh4Yo="
+    },
+    {
+      "name": "ssl_client",
+      "version": "1.38.0-r13",
+      "architecture": "x86_64",
+      "checksum": "Q1H6mJxzzOUEOThe3t5S4hJaPqwhM="
+    },
+    {
+      "name": "tshark",
+      "version": "4.6.11-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1gjQyQiLozQa9fpNgabAe61kSMiQ="
+    },
+    {
+      "name": "tzdata",
+      "version": "2026f-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1JzZRnBPEGt14rIQs6bAQ1KB6/0g="
+    },
+    {
+      "name": "wireshark-common",
+      "version": "4.6.11-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1K2RKB3Wf5kCn7yARWc7ly0zxZcQ="
+    },
+    {
+      "name": "xz-libs",
+      "version": "5.8.5-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1mb7ge1uzPphN7Akijc4BpdE6c5c="
+    },
+    {
+      "name": "zlib",
+      "version": "1.4-r0",
+      "architecture": "x86_64",
+      "checksum": "Q1qDG2JUDatFRrLWszVx3sU+o38Qo="
+    },
+    {
+      "name": "zstd-libs",
+      "version": "1.6.0-r1",
+      "architecture": "x86_64",
+      "checksum": "Q1xAf7IAeC1zZIkfAy65PIhqXAOfA="
+    }
+  ]
+}

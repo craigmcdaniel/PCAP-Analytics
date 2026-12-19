@@ -2,7 +2,7 @@
 
 Fresh baseline invocation: scripts/test-all.ps1 using the processor and historical test images. The suite completed in 10.187 seconds with 6 passes, 0 failures and 0 skips.
 
-Final regression invocation: scripts/test-all.ps1 -ProcessorImage osiris:qualification-rh01-final-a -HistoricalImage thoth-pcap-history:0.1-dev -ResultsPath qualification/regression-results.json. It completed in 11.527 seconds with 6 passes, 0 failures and 0 skips.
+Final regression invocation: scripts/test-all.ps1 -ProcessorImage osiris:qualification-rh01-final-a -HistoricalImage collector.example-pcap-history:0.1-dev -ResultsPath qualification/regression-results.json. It completed in 11.527 seconds with 6 passes, 0 failures and 0 skips.
 
 Dagu synthetic invocation: Dagu 2.28.1 run of the supplied synthetic workflow in a disposable Dagu home, network-none worker container and assignment-created named volume. Exit status was successful, duration 13.5 seconds, 32 assertions passed.
 

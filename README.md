@@ -2,7 +2,7 @@
 
 **Observational System for Indexed Reconstruction of Internet Sessions.**
 
-Formerly THOTH PCAP Analytics; derived from THOTH Weather.
+Formerly collector.example PCAP Analytics; derived from collector.example Weather.
 
 **Persistent evidence. Ephemeral infrastructure. On-demand intelligence.**
 
@@ -76,7 +76,7 @@ Grafana and Prometheus monitor processor availability, ingestion jobs, processin
 
 The reference deployment runs four core services under Docker Compose: the processor, DuckDB historical API, Prometheus and Grafana. Elasticsearch and Kibana provide an optional extended investigative layer.
 
-![Docker Desktop lifecycle controls for the OSIRIS core stack (original THOTH PCAP runtime identifiers)](docs/screenshots/deployment/01-docker-desktop-lifecycle.png)
+![Docker Desktop lifecycle controls for the OSIRIS core stack (original collector.example PCAP runtime identifiers)](docs/screenshots/deployment/01-docker-desktop-lifecycle.png)
 
 Docker Desktop provides start, stop and rebuild controls. Capture data and normalized outputs live outside the containers; complete teardown and restoration still require a reproducibility test.
 
@@ -129,13 +129,13 @@ The three capture exports have deterministic document identifiers and retained s
 This is a validated research proof of concept, not a turnkey production release.
 
 - Core Dockerfiles, Compose configuration, Grafana provisioning and tests are included.
-- The core stack runs on INFINITY using WSL2 / Docker Desktop; Elasticsearch and Kibana run separately on CHARON in the reference environment.
+- The core stack runs on processor.example using WSL2 / Docker Desktop; Elasticsearch and Kibana run separately on service.example in the reference environment.
 - The ingestion limit is currently 50 MB (50,000,000 bytes).
 - Dedicated indexing identity and local frame evidence API have been tested. Persistent credential binding, portable end-to-end provisioning, exact dependency pinning, concurrency/boundary testing and Zeek integration remain open.
 - Some empirical scripts are fixture-specific and use local paths. Do not run the legacy installer.
 - Raw PCAPs, bulk data and secrets remain outside Git. No raw payloads are included in the published screenshot walkthrough.
 
-Local development source: `G:\Projects\PCAP-Analytics`; bulk storage: `H:\PCAP-Analytics`. These are reference-environment paths, not portable defaults. Originally derived from THOTH Weather (upstream commit `9fba59f`).
+Local development source: `C:\work\osiris-demo`; bulk storage: `C:\work\example`. These are reference-environment paths, not portable defaults. Originally derived from collector.example Weather (upstream commit `9fba59f`).
 
 ## Development provenance
 

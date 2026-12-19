@@ -1,0 +1,28 @@
+﻿{
+    "schemaVersion":  1,
+    "builds":  [
+                   {
+                       "tag":  "osiris:rh02-e-pair-1",
+                       "id":  "sha256:80499f7e950e2472e694289f6fe5432ba5be55946443f9279584c8032419e1df",
+                       "sizeBytes":  69927183,
+                       "platform":  "linux/amd64",
+                       "layers":  "[\"sha256:192ef72f2d77ba1ab2ecf129e48326122398b53a3b67f8b5301e97c807a02eb3\",\"sha256:a35661cf0cbaf79efea1701b4030c2a44516d446bdcb1de081afa39422ddb928\",\"sha256:e3abe7dd649e524bf88ab2ae2eb83a2071931aae76f81cbe647556336867af43\",\"sha256:d94e5e9fc1a2cdd03a9322ed5aae8301d9707979e91ab43a15dad5cab5b690c5\",\"sha256:5ef7d1ae4aed22f41ab60b31155b25b7b76d25f7fc7aae8331184291ef2e6880\",\"sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef\",\"sha256:1ca41d9b3638b61ef3b387d9070ad0550f058d90cf42f2907519eab32ef58272\",\"sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef\"]",
+                       "contextSha256":  "7cc1a609b26e803da88af05a8ef24ecb18773a1560e78738fdaaaf8498e657b9",
+                       "sourceRevision":  "986c760ce1814c2cce9a3bb4aa79afa1ec5e3073",
+                       "sourceDateEpoch":  1797664645
+                   },
+                   {
+                       "tag":  "osiris:rh02-e-pair-2",
+                       "id":  "sha256:80499f7e950e2472e694289f6fe5432ba5be55946443f9279584c8032419e1df",
+                       "sizeBytes":  69927183,
+                       "platform":  "linux/amd64",
+                       "layers":  "[\"sha256:192ef72f2d77ba1ab2ecf129e48326122398b53a3b67f8b5301e97c807a02eb3\",\"sha256:a35661cf0cbaf79efea1701b4030c2a44516d446bdcb1de081afa39422ddb928\",\"sha256:e3abe7dd649e524bf88ab2ae2eb83a2071931aae76f81cbe647556336867af43\",\"sha256:d94e5e9fc1a2cdd03a9322ed5aae8301d9707979e91ab43a15dad5cab5b690c5\",\"sha256:5ef7d1ae4aed22f41ab60b31155b25b7b76d25f7fc7aae8331184291ef2e6880\",\"sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef\",\"sha256:1ca41d9b3638b61ef3b387d9070ad0550f058d90cf42f2907519eab32ef58272\",\"sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef\"]",
+                       "contextSha256":  "7cc1a609b26e803da88af05a8ef24ecb18773a1560e78738fdaaaf8498e657b9",
+                       "sourceRevision":  "986c760ce1814c2cce9a3bb4aa79afa1ec5e3073",
+                       "sourceDateEpoch":  1797664645
+                   }
+               ],
+    "imageIdsMatch":  true,
+    "layerDigestsMatch":  true,
+    "contextHashesMatch":  true
+}

@@ -1,0 +1,54 @@
+﻿{
+    "startedAt":  "2026-12-19T04:49:45.7832996-05:00",
+    "completedAt":  "2026-12-19T04:49:58.2358738-05:00",
+    "processorImage":  "osiris:rh02-a-1",
+    "historicalImage":  "thoth-pcap-history:0.1-dev",
+    "tests":  [
+                  {
+                      "name":  "test_synthetic",
+                      "container":  "osiris-rh01-a13759366f13-test_synthetic",
+                      "exitCode":  0,
+                      "durationSeconds":  1.086,
+                      "skipped":  0
+                  },
+                  {
+                      "name":  "test_conversations",
+                      "container":  "osiris-rh01-a13759366f13-test_conversations",
+                      "exitCode":  0,
+                      "durationSeconds":  0.732,
+                      "skipped":  0
+                  },
+                  {
+                      "name":  "test_http",
+                      "container":  "osiris-rh01-a13759366f13-test_http",
+                      "exitCode":  0,
+                      "durationSeconds":  0.741,
+                      "skipped":  0
+                  },
+                  {
+                      "name":  "test_temporal",
+                      "container":  "osiris-rh01-a13759366f13-test_temporal",
+                      "exitCode":  0,
+                      "durationSeconds":  0.708,
+                      "skipped":  0
+                  },
+                  {
+                      "name":  "test_api",
+                      "container":  "osiris-rh01-a13759366f13-test_api",
+                      "exitCode":  0,
+                      "durationSeconds":  7.143,
+                      "skipped":  0
+                  },
+                  {
+                      "name":  "test_historical",
+                      "container":  "osiris-rh01-a13759366f13-test_historical",
+                      "exitCode":  0,
+                      "durationSeconds":  0.817,
+                      "skipped":  0
+                  }
+              ],
+    "passed":  6,
+    "failed":  0,
+    "skipped":  0,
+    "durationSeconds":  12.436
+}

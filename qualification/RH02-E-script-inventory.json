@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 1,
+  "method": "Static filename references across tracked and unignored text files; dynamic callers may be missed",
+  "scripts": [
+    {
+      "script": "scripts/build-candidate.ps1",
+      "purpose": "Build one local candidate",
+      "dependencyIndicators": [
+        "Docker",
+        "Git",
+        "PowerShell",
+        "Python"
+      ],
+      "referencedBy": [
+        "OSIRIS-Release-Hardening-01/HANDOFF.md",
+        "OSIRIS-Release-Hardening-01/documentation/installation.md",
+        "RH02-A-REPORT.md",
+        "scripts/osiris.py"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/build-deterministic-candidates.ps1",
+      "purpose": "Compare two clean builds",
+      "dependencyIndicators": [
+        "Docker",
+        "Git",
+        "PowerShell",
+        "Python"
+      ],
+      "referencedBy": [
+        "RH02-A-REPORT.md"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/build-processor.ps1",
+      "purpose": "Legacy processor image build",
+      "dependencyIndicators": [
+        "Docker",
+        "PowerShell"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/capture-cpai.ps1",
+      "purpose": "Environment capture helper",
+      "dependencyIndicators": [
+        "PowerShell"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/compare-image-layers.py",
+      "purpose": "Compare image layer metadata",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [
+        "RH02-A-REPORT.md"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/configure-historical-grafana.py",
+      "purpose": "Historical dashboard configuration",
+      "dependencyIndicators": [
+        "Python",
+        "HTTP services"
+      ],
+      "referencedBy": [
+        "scripts/rebrand-osiris.py"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/configure-observability.py",
+      "purpose": "Observability configuration",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [
+        "scripts/rebrand-osiris.py"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/export-elastic-drilldown.py",
+      "purpose": "Export drilldown data",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [
+        "scripts/persist-drilldown-bucket.py"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/export-elastic-frame-evidence.py",
+      "purpose": "Export frame evidence",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/export-elastic-seconds.py",
+      "purpose": "Export time buckets",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [
+        "docs/ELASTIC-SECONDS-VALIDATION.md"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/import-elastic-drilldown.py",
+      "purpose": "Import drilldown data",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [
+        "scripts/persist-drilldown-bucket.py"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/import-elastic-frame-evidence.py",
+      "purpose": "Import frame evidence",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/import-elastic-seconds.py",
+      "purpose": "Import time buckets",
+      "dependencyIndicators": [
+        "Python",
+        "HTTP services"
+      ],
+      "referencedBy": [
+        "docs/ELASTIC-SECONDS-VALIDATION.md"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/initialize-storage.ps1",
+      "purpose": "Initialize local storage",
+      "dependencyIndicators": [
+        "Docker",
+        "PowerShell",
+        "Python"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/install-locked-apks.py",
+      "purpose": "Install and verify locked APK packages",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [
+        "RH02-A-REPORT.md",
+        "scripts/OsirisBuild.psm1",
+        "scripts/normalize-image-timestamps.py",
+        "scripts/verify-package-lock.py"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/integrate-conversations.py",
+      "purpose": "Integrate conversation processing",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/integrate-history-api.py",
+      "purpose": "Integrate history API",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/integrate-http.py",
+      "purpose": "Integrate HTTP processing",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/integrate-temporal.py",
+      "purpose": "Integrate temporal processing",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/kibana-drilldown-console.txt",
+      "purpose": "Kibana console commands",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [
+        "docs/DRILLDOWN-EXPORT-VALIDATION.md",
+        "docs/SESSION-HANDOFF-2026-12-05.md"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/kibana-frame-evidence-console.txt",
+      "purpose": "Kibana console commands",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [
+        "docs/FRAME-EVIDENCE-VALIDATION.md"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/kibana-temporal-console.txt",
+      "purpose": "Kibana console commands",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [
+        "docs/KIBANA-TEMPORAL-MILESTONE.md",
+        "docs/SESSION-HANDOFF-2026-12-05.md"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/normalize-image-timestamps.py",
+      "purpose": "Normalize image filesystem timestamps",
+      "dependencyIndicators": [
+        "Docker",
+        "Python"
+      ],
+      "referencedBy": [
+        "RH02-A-REPORT.md",
+        "scripts/OsirisBuild.psm1"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/osiris.py",
+      "purpose": "Unified engineering CLI",
+      "dependencyIndicators": [
+        "Docker",
+        "PowerShell",
+        "Python"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/osiris_tooling.py",
+      "purpose": "Shared process, validation and packaging helpers",
+      "dependencyIndicators": [
+        "Git",
+        "Python"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/OsirisBuild.psm1",
+      "purpose": "Shared candidate build context and arguments",
+      "dependencyIndicators": [
+        "Docker",
+        "PowerShell",
+        "HTTP services"
+      ],
+      "referencedBy": [
+        "scripts/build-candidate.ps1",
+        "scripts/build-deterministic-candidates.ps1"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/persist-drilldown-bucket.py",
+      "purpose": "Persist drilldown bucket",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/rebrand-osiris.py",
+      "purpose": "Source rebranding utility",
+      "dependencyIndicators": [
+        "Docker",
+        "Python"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/refine-operations-dashboard.py",
+      "purpose": "Refine operations dashboard",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/review-environment.ps1",
+      "purpose": "Environment inspection",
+      "dependencyIndicators": [
+        "Docker",
+        "Git",
+        "PowerShell"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/start-observability.ps1",
+      "purpose": "Start observability deployment",
+      "dependencyIndicators": [
+        "Docker",
+        "PowerShell"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/test-all.ps1",
+      "purpose": "Isolated Docker regression suite",
+      "dependencyIndicators": [
+        "Docker",
+        "PowerShell",
+        "Python"
+      ],
+      "referencedBy": [
+        "OSIRIS-Release-Hardening-01/HANDOFF.md",
+        "OSIRIS-Release-Hardening-01/qualification/test-logs/commands.md",
+        "RH02-A-REPORT.md",
+        "scripts/osiris.py"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/test-api.ps1",
+      "purpose": "Legacy environment-bound API integration",
+      "dependencyIndicators": [
+        "Docker",
+        "PowerShell",
+        "Python"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/test-historical.ps1",
+      "purpose": "Legacy historical image test",
+      "dependencyIndicators": [
+        "Docker",
+        "PowerShell",
+        "Python"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/test-observability.ps1",
+      "purpose": "Environment-bound observability check",
+      "dependencyIndicators": [
+        "PowerShell",
+        "Python",
+        "HTTP services"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/test-synthetic.ps1",
+      "purpose": "Legacy synthetic container test",
+      "dependencyIndicators": [
+        "Docker",
+        "PowerShell",
+        "Python"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/validate-compose.ps1",
+      "purpose": "Compose configuration validation",
+      "dependencyIndicators": [
+        "Docker",
+        "PowerShell"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/validate-empirical-grafana.ps1",
+      "purpose": "Environment-bound Grafana checks",
+      "dependencyIndicators": [
+        "Docker",
+        "PowerShell",
+        "Python",
+        "HTTP services"
+      ],
+      "referencedBy": [
+        "docs/PHASE-II-EMPIRICAL-VALIDATION.md"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/validate-empirical.ps1",
+      "purpose": "Environment-bound empirical checks",
+      "dependencyIndicators": [
+        "Docker",
+        "PowerShell",
+        "Python",
+        "HTTP services"
+      ],
+      "referencedBy": [
+        "docs/PHASE-II-EMPIRICAL-VALIDATION.md"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/validate-evidence-api.py",
+      "purpose": "Evidence API validation",
+      "dependencyIndicators": [
+        "Python",
+        "HTTP services"
+      ],
+      "referencedBy": [
+        "docs/FRAME-EVIDENCE-VALIDATION.md"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/validate-first-cpai.ps1",
+      "purpose": "Environment-bound CPAI checks",
+      "dependencyIndicators": [
+        "PowerShell",
+        "HTTP services"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/validate-frame-evidence.py",
+      "purpose": "Frame evidence validation",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [
+        "docs/FRAME-EVIDENCE-VALIDATION.md"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/validate-processor.ps1",
+      "purpose": "Processor import check",
+      "dependencyIndicators": [
+        "Docker",
+        "PowerShell",
+        "Python"
+      ],
+      "referencedBy": [],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/validate_release_version.py",
+      "purpose": "Validate release tags",
+      "dependencyIndicators": [
+        "Docker",
+        "Git",
+        "Python"
+      ],
+      "referencedBy": [
+        ".github/workflows/proposed-ghcr-release.yml",
+        "OSIRIS-Release-Hardening-01/publication/proposed-ghcr-workflow.yaml",
+        "RH02-C-REPORT.md"
+      ],
+      "retirement": "retain; review callers before removal"
+    },
+    {
+      "script": "scripts/verify-package-lock.py",
+      "purpose": "Verify installed APK inventory",
+      "dependencyIndicators": [
+        "Python"
+      ],
+      "referencedBy": [
+        "RH02-A-REPORT.md"
+      ],
+      "retirement": "retain; review callers before removal"
+    }
+  ]
+}

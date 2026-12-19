@@ -6,20 +6,28 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+Import-Module (Join-Path $PSScriptRoot 'OsirisBuild.psm1') -Force
 Push-Location $root
+$scratch = $null
 try {
     $revision = (& git rev-parse HEAD).Trim()
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot determine source revision' }
     if (-not $AllowDirty) {
         $status = @(& git status --porcelain --untracked-files=all)
-        if ($status.Count -gt 0) { throw 'Working tree is not clean. Commit first or pass -AllowDirty for a local experiment.' }
+        if ($LASTEXITCODE -ne 0 -or $status.Count -gt 0) { throw 'Working tree is not clean. Commit first or use -AllowDirty for a local experiment.' }
     }
     $commitDate = (& git show -s --format=%cI HEAD).Trim()
-    $sourceDateEpoch = [DateTimeOffset]::Parse($commitDate).ToUnixTimeSeconds()
-    & docker build --pull --no-cache --build-arg "SOURCE_DATE_EPOCH=$sourceDateEpoch" --tag $Tag --label "org.opencontainers.image.title=OSIRIS packet processor" --label "org.opencontainers.image.description=Offline-capable packet capture processor" --label "org.opencontainers.image.source=https://github.com/craigmcdaniel/PCAP-Analytics" --label "org.opencontainers.image.revision=$revision" --label "org.opencontainers.image.version=$Version" --label "org.opencontainers.image.created=$commitDate" .
-    if ($LASTEXITCODE -ne 0) { throw "docker build failed with exit code $LASTEXITCODE" }
-    $imageId = @(& docker image ls --quiet --no-trunc --filter "reference=$Tag" | Select-Object -First 1)
-    if ($imageId.Count -eq 0 -or -not $imageId[0]) { throw "Candidate tag was not recorded locally: $Tag" }
-    & docker image inspect $imageId[0] --format '{{.Id}} {{.Size}} {{.Config.User}}'
-    if ($LASTEXITCODE -ne 0) { throw 'Candidate image inspection failed by immutable ID' }
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot determine source date' }
+    $epoch = [DateTimeOffset]::Parse($commitDate).ToUnixTimeSeconds()
+    $scratch = Join-Path $env:TEMP ('osiris-build-candidate-' + [Guid]::NewGuid().ToString('N'))
+    $context = Join-Path $scratch 'context'
+    $contextHash = New-OsirisBuildContext -Root $root -Context $context -Epoch $epoch
+    $buildArgs = @(Get-OsirisBuildArguments -Context $context -Tag $Tag -Version $Version -Revision $revision -CommitDate $commitDate -Epoch $epoch -ContextHash $contextHash)
+    & docker @buildArgs
+    if ($LASTEXITCODE -ne 0) { throw "Docker build failed: $LASTEXITCODE" }
+    & docker image inspect $Tag --format '{{.Id}} {{.Size}} {{.Config.User}}'
+    if ($LASTEXITCODE -ne 0) { throw 'Candidate image inspection failed' }
+} finally {
+    if ($scratch -and (Test-Path $scratch)) { Remove-Item $scratch -Recurse -Force }
+    Pop-Location
 }
-finally { Pop-Location }
