@@ -2,7 +2,9 @@
   "candidateTag": "osiris:rh01-repro-b",
   "imageId": "sha256:1c6ba7d5e580693c645568ca788996c42b30f1e3c125a4352bf180a282a6c838",
   "platform": "linux/amd64",
-  "sizeBytes": 57782886,
+  "dockerInspectSizeBytes": 57782886,
+  "dockerImageLsSizeDisplay": "257MB",
+  "dockerSaveArchiveBytes": 57801728,
   "user": "pcap uid 101 gid 103",
   "python": "3.13.18",
   "tshark": "4.6.11 (6e5b8c991052)",
@@ -20,5 +22,5 @@
   },
   "builtAndTestedLocally": true,
   "publication": "Not performed",
-  "note": "Image size is Docker inspect size in bytes. The local Docker UI reports a different aggregate size presentation."
+  "note": "Docker image list display, image inspect byte size and docker-save tar size do not agree. The candidate runs and is identified by immutable digest, but the size-accounting discrepancy needs reviewer disposition before release."
 }

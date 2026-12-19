@@ -1,34 +1,38 @@
-﻿{
-    "package":  "OSIRIS Release Hardening 01",
-    "created":  "2026-12-19",
-    "recommendation":  "NOT READY",
-    "repository":  "craigmcdaniel/PCAP-Analytics",
-    "startingCheckpoint":  "976f5e7ccff17af0f781135b3eddfd4cc210c5d5",
-    "developmentBranch":  "development/osiris-release-hardening-01",
-    "qualificationCommit":  "c8c4cfdb3ecdf6a2ea0c9d34eaa28d36f9a735ba",
-    "candidate":  {
-                      "tag":  "osiris:rh01-repro-b",
-                      "tshark":  "4.6.11",
-                      "imageId":  "sha256:1c6ba7d5e580693c645568ca788996c42b30f1e3c125a4352bf180a282a6c838",
-                      "sizeBytes":  57782886,
-                      "publication":  "not published",
-                      "platform":  "linux/amd64",
-                      "sourceRevision":  "f30af181ad54cd3374d0270fbf68e152832ba8a9"
-                  },
-    "tests":  {
-                  "daguSeconds":  13.6,
-                  "finalRegressionSeconds":  11.843,
-                  "daguSynthetic":  "32 passed, 0 failed, 0 skipped",
-                  "baselineSeconds":  10.187,
-                  "finalTotal":  "38 passed, 0 failed, 0 skipped",
-                  "candidateRegression":  "6 passed, 0 failed, 0 skipped"
-              },
-    "limitations":  [
-                        "Source/history privacy findings unresolved",
-                        "Project license undecided",
-                        "Alpine transitive package versions float",
-                        "Operational OS-14 deferred",
-                        "Builds have different image digests",
-                        "This manifest is committed after the evidence checkpoint and does not claim its own commit identifier"
-                    ]
+{
+  "package": "OSIRIS Release Hardening 01",
+  "created": "2026-12-19",
+  "recommendation": "NOT READY",
+  "repository": "craigmcdaniel/PCAP-Analytics",
+  "startingCheckpoint": "976f5e7ccff17af0f781135b3eddfd4cc210c5d5",
+  "developmentBranch": "development/osiris-release-hardening-01",
+  "qualificationCommit": "c8c4cfdb3ecdf6a2ea0c9d34eaa28d36f9a735ba",
+  "candidate": {
+    "tag": "osiris:rh01-repro-b",
+    "tshark": "4.6.11",
+    "imageId": "sha256:1c6ba7d5e580693c645568ca788996c42b30f1e3c125a4352bf180a282a6c838",
+    "inspectSizeBytes": 57782886,
+    "imageLsDisplay": "257MB",
+    "dockerSaveArchiveBytes": 57801728,
+    "platform": "linux/amd64",
+    "sourceRevision": "f30af181ad54cd3374d0270fbf68e152832ba8a9",
+    "publication": "not published"
+  },
+  "tests": {
+    "baselineRegression": "6 passed, 0 failed, 0 skipped",
+    "baselineSeconds": 10.187,
+    "candidateRegression": "6 passed, 0 failed, 0 skipped",
+    "finalRegressionSeconds": 11.843,
+    "daguSynthetic": "32 passed, 0 failed, 0 skipped",
+    "daguSeconds": 13.6,
+    "finalAcceptance": "38 passed, 0 failed, 0 skipped"
+  },
+  "limitations": [
+    "Source/history privacy findings unresolved",
+    "Project license undecided",
+    "Alpine transitive package versions float",
+    "Operational OS-14 deferred",
+    "Builds have different image digests",
+    "Image size reporting differs between docker image ls, image inspect, and docker save",
+    "The manifest reflects the evidence checkpoint and does not claim its own commit identifier"
+  ]
 }
