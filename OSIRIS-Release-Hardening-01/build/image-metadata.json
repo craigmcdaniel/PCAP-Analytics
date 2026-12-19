@@ -1,16 +1,24 @@
 {
-  "candidateTag": "osiris:qualification-rh01-final-a",
-  "imageId": "sha256:49414d486191f1a4f48ba4f94743e4a36bcca5b7d018243c565c451a603d2e5a",
+  "candidateTag": "osiris:rh01-repro-b",
+  "imageId": "sha256:1c6ba7d5e580693c645568ca788996c42b30f1e3c125a4352bf180a282a6c838",
   "platform": "linux/amd64",
-  "imageSizeBytes": 57782585,
-  "user": "pcap (uid 101, gid 103)",
+  "sizeBytes": 57782886,
+  "user": "pcap uid 101 gid 103",
   "python": "3.13.18",
   "tshark": "4.6.11 (6e5b8c991052)",
-  "base": "python:3.13-alpine pinned by digest",
   "tsharkApk": "4.6.11-r0",
-  "portsPublishedByImage": false,
-  "healthcheck": "GET http://127.0.0.1:9190/health",
+  "base": "python:3.13-alpine pinned by digest",
   "runtimePip": false,
-  "sourceCheckpoint": "976f5e7ccff17af0f781135b3eddfd4cc210c5d5",
-  "note": "This is an interim local image before the final source commit and labeled two-build reproducibility check."
+  "hostPortsPublished": false,
+  "healthcheck": "GET http://127.0.0.1:9190/health",
+  "ociLabels": {
+    "title": "OSIRIS packet processor",
+    "source": "https://github.com/craigmcdaniel/PCAP-Analytics",
+    "revision": "f30af181ad54cd3374d0270fbf68e152832ba8a9",
+    "version": "0.1.0-dev-rh01",
+    "created": "source commit date"
+  },
+  "builtAndTestedLocally": true,
+  "publication": "Not performed",
+  "note": "Image size is Docker inspect size in bytes. The local Docker UI reports a different aggregate size presentation."
 }

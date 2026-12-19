@@ -1,13 +1,28 @@
 {
-  "buildCommand": "docker build --pull --no-cache --tag osiris:qualification-rh01-final-a .",
-  "buildPlatform": "linux/amd64",
+  "sourceCheckpoint": "976f5e7ccff17af0f781135b3eddfd4cc210c5d5",
+  "applicationBuildCheckpoint": "f30af181ad54cd3374d0270fbf68e152832ba8a9",
+  "branch": "development/osiris-release-hardening-01",
+  "platform": "linux/amd64",
   "dockerEngine": "28.1.1",
   "buildx": "0.23.0-desktop.1",
-  "sourceCheckpoint": "976f5e7ccff17af0f781135b3eddfd4cc210c5d5",
-  "baseDigestPinned": true,
-  "tsharkVersionConstrained": "4.6.11-r0",
-  "candidateImageId": "sha256:49414d486191f1a4f48ba4f94743e4a36bcca5b7d018243c565c451a603d2e5a",
-  "sizeBytes": 57782585,
-  "reproducibility": "Two independent clean builds after final commit not yet performed.",
+  "command": "docker build --pull --no-cache --build-arg SOURCE_DATE_EPOCH=<source-commit-time> --tag <candidate-tag> .",
+  "base": "python:3.13-alpine@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e",
+  "tsharkConstraint": "4.6.11-r0",
+  "builds": [
+    {
+      "tag": "osiris:rh01-repro-a",
+      "imageId": "sha256:b264312dafd888c0c49c64e0769e25dc6ae9f1bb750c10baa5cd429f1ed3c96a",
+      "imageSizeBytes": 57782911
+    },
+    {
+      "tag": "osiris:rh01-repro-b",
+      "imageId": "sha256:1c6ba7d5e580693c645568ca788996c42b30f1e3c125a4352bf180a282a6c838",
+      "imageSizeBytes": 57782886
+    }
+  ],
+  "candidateTag": "osiris:rh01-repro-b",
+  "tsharkInstalled": "4.6.11 (6e5b8c991052)",
+  "pythonInstalled": "3.13.18",
+  "user": "pcap (uid 101, gid 103)",
   "publication": "Not performed"
 }

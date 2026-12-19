@@ -1,0 +1,4 @@
+Build-context privacy sentinel qualification passed.
+Synthetic sentinel files representing environment settings, capture input, qualification output, Git metadata and development-only tests were excluded by the Docker build-context allowlist.
+Required pcap-processor.py and processor/api.py remained available in the built context.
+No real secrets or operational packet captures were used.

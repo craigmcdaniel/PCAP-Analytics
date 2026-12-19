@@ -15,9 +15,15 @@ $results = [System.Collections.Generic.List[object]]::new()
 $runToken = [Guid]::NewGuid().ToString('N').Substring(0, 12)
 
 foreach ($requiredImage in @($ProcessorImage, $HistoricalImage)) {
-    & docker image inspect $requiredImage *> $null
-    if ($LASTEXITCODE -ne 0) {
+    # Docker Desktop can retain a Buildx provenance index that is runnable by tag
+    # while image inspect by tag fails. Resolve the local immutable ID first.
+    $imageId = @(& docker image ls --quiet --no-trunc --filter "reference=$requiredImage" | Select-Object -First 1)
+    if ($imageId.Count -eq 0 -or -not $imageId[0]) {
         throw "Required test image is unavailable: $requiredImage"
+    }
+    & docker image inspect $imageId[0] *> $null
+    if ($LASTEXITCODE -ne 0) {
+        throw "Required test image cannot be inspected by immutable ID: $requiredImage ($($imageId[0]))"
     }
 }
 

@@ -1,54 +1,40 @@
-﻿{
-    "startedAt":  "2026-12-19T00:18:49.7760906-05:00",
-    "completedAt":  "2026-12-19T00:19:01.3143847-05:00",
-    "processorImage":  "osiris:qualification-rh01-final-a",
-    "historicalImage":  "osiris-history-qualification:976f5e7",
-    "tests":  [
-                  {
-                      "name":  "test_synthetic",
-                      "container":  "osiris-rh01-d4292d106464-test_synthetic",
-                      "exitCode":  0,
-                      "durationSeconds":  1.115,
-                      "skipped":  0
-                  },
-                  {
-                      "name":  "test_conversations",
-                      "container":  "osiris-rh01-d4292d106464-test_conversations",
-                      "exitCode":  0,
-                      "durationSeconds":  0.726,
-                      "skipped":  0
-                  },
-                  {
-                      "name":  "test_http",
-                      "container":  "osiris-rh01-d4292d106464-test_http",
-                      "exitCode":  0,
-                      "durationSeconds":  0.66,
-                      "skipped":  0
-                  },
-                  {
-                      "name":  "test_temporal",
-                      "container":  "osiris-rh01-d4292d106464-test_temporal",
-                      "exitCode":  0,
-                      "durationSeconds":  0.665,
-                      "skipped":  0
-                  },
-                  {
-                      "name":  "test_api",
-                      "container":  "osiris-rh01-d4292d106464-test_api",
-                      "exitCode":  0,
-                      "durationSeconds":  6.408,
-                      "skipped":  0
-                  },
-                  {
-                      "name":  "test_historical",
-                      "container":  "osiris-rh01-d4292d106464-test_historical",
-                      "exitCode":  0,
-                      "durationSeconds":  0.793,
-                      "skipped":  0
-                  }
-              ],
-    "passed":  6,
-    "failed":  0,
-    "skipped":  0,
-    "durationSeconds":  11.527
+{
+  "sourceBaseline": {
+    "branch": "pcap-scaffold",
+    "commit": "976f5e7ccff17af0f781135b3eddfd4cc210c5d5",
+    "existingScripts": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 10.187
+    }
+  },
+  "candidate": {
+    "applicationBuildCommit": "f30af181ad54cd3374d0270fbf68e152832ba8a9",
+    "image": "osiris:rh01-repro-b",
+    "regression": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 11.843,
+      "resultsFile": "regression-results.json"
+    },
+    "daguSynthetic": {
+      "daguVersion": "2.28.1",
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 13.6,
+      "runId": "035HGNObcxQjaJuDRgiL7p"
+    },
+    "finalAcceptanceChecks": {
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "executionNotes": [
+    "A candidate-image preflight initially failed because Docker Desktop's Buildx provenance-index tag was rejected by image inspect. The runner now resolves the local immutable image ID. The corrected run completed all six scripts successfully.",
+    "No processing test was skipped. A prior baseline command required PYTHONPATH adjustment for one historical test."
+  ]
 }

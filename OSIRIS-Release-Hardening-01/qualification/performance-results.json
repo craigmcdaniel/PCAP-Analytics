@@ -1,10 +1,41 @@
 {
-  "image": "osiris:qualification-rh01-final-a",
-  "limits": {"memory": "1 GiB", "cpu": "1 core", "network": "none"},
+  "candidateImage": "osiris:rh01-repro-b",
+  "imageId": "sha256:1c6ba7d5e580693c645568ca788996c42b30f1e3c125a4352bf180a282a6c838",
+  "limits": {
+    "memory": "1 GiB",
+    "cpu": "1 core",
+    "network": "none"
+  },
   "measurements": [
-    {"packets":2,"inputBytes":140,"normalizedOutputBytes":814,"processingSeconds":0.496993,"pythonPeakRssKiB":15420,"resultValid":true},
-    {"packets":1000,"inputBytes":58024,"normalizedOutputBytes":411893,"processingSeconds":0.200680,"pythonPeakRssKiB":15420,"resultValid":true},
-    {"packets":10000,"inputBytes":580024,"normalizedOutputBytes":4138894,"processingSeconds":0.564061,"pythonPeakRssKiB":15420,"resultValid":true}
+    {
+      "packets": 2,
+      "inputBytes": 140,
+      "normalizedOutputBytes": 814,
+      "processingSeconds": 0.221757,
+      "peakPythonRssKiB": 15864,
+      "resultValid": true
+    },
+    {
+      "packets": 1000,
+      "inputBytes": 58024,
+      "normalizedOutputBytes": 411893,
+      "processingSeconds": 0.189997,
+      "peakPythonRssKiB": 15864,
+      "resultValid": true
+    },
+    {
+      "packets": 10000,
+      "inputBytes": 580024,
+      "normalizedOutputBytes": 4138894,
+      "processingSeconds": 0.59011,
+      "peakPythonRssKiB": 15864,
+      "resultValid": true
+    }
   ],
-  "methodology": "Direct processor pipeline in a disposable container; startup excluded. Python max RSS excludes child TShark peak. Results are synthetic and are not production capacity estimates."
+  "methodology": "Direct processor pipeline in disposable network-none container; container startup excluded. Python maximum RSS excludes child-process TShark peak. Synthetic results are not production capacity estimates.",
+  "limitations": [
+    "CPU percentage and peak temporary storage were not recorded.",
+    "2-packet result startup excluded and therefore is not end-to-end latency.",
+    "No operational captures were used."
+  ]
 }

@@ -1,5 +1,14 @@
 # Build reproducibility report
 
-The Dockerfile pins the Python base image by immutable digest and constrains TShark to 4.6.11-r0. Alpine package upgrades are resolved at build time from a moving repository. OCI creation metadata includes the build time. These factors can produce different image IDs across clean builds.
+Two clean no-cache builds were completed on the same Linux/amd64 Docker Engine from the committed application checkpoint `f30af181ad54cd3374d0270fbf68e152832ba8a9`, with the pinned Python base digest and TShark 4.6.11-r0 constraint.
 
-A historical qualification produced different image digests across two clean builds. Two independent clean builds from the final committed source still need to be run and compared before this report can claim final candidate reproducibility. Do not claim byte-identical reproducibility. Compare package manifests and functional regression outputs separately.
+| Build | Tag | Image ID / digest | Inspect size |
+|---|---|---|---:|
+| A | `osiris:rh01-repro-a` | `sha256:b264312dafd888c0c49c64e0769e25dc6ae9f1bb750c10baa5cd429f1ed3c96a` | 57,782,911 bytes |
+| B | `osiris:rh01-repro-b` | `sha256:1c6ba7d5e580693c645568ca788996c42b30f1e3c125a4352bf180a282a6c838` | 57,782,886 bytes |
+
+The final candidate tag points to build B. Its OCI revision label is the application build checkpoint above. The later local handoff commit changes qualification/test tooling only and does not alter application image contents.
+
+The image digests differ. The installed package manifests compared equal, and both builds passed the same six-script regression suite and isolated synthetic workflow. This supports functional/package equivalence for tested cases. It does **not** establish byte-identical reproducibility. The 25-byte size difference and digest change remain unexplained at the layer/config metadata level. APK dependency resolution uses a moving Alpine repository, so repeat builds are not fully dependency-reproducible.
+
+Build commands and metadata are in `build-evidence.json` and `image-metadata.json`. Do not describe the build as reproducible until dependency snapshots and image metadata differences have been resolved and independently verified.
