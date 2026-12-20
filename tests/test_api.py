@@ -1,4 +1,9 @@
 import struct, pathlib, urllib.request, json, time, hashlib
+
+# This smoke test uploads to a running service. Run it explicitly.
+if __name__ != "__main__":
+    import unittest
+    raise unittest.SkipTest("Live API smoke test must be run explicitly")
 root=pathlib.Path("/data")
 arp=bytes.fromhex("ffffffffffff02000000000108060001080006040001020000000001c0000201000000000000c0000202")
 udp=bytes.fromhex("02000000000202000000000108004500001c0001000040110000c0000201c00002023039303a00080000")

@@ -1,13 +1,16 @@
 import json
 import queue
+import re
 import signal
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlsplit
 from .config import ROOT, PORT, MAX_BYTES
 from .storage import load, save
 from .ingestion import ingest
 from .dissector import process
+from .explorer import read_page
 
 jobs = queue.Queue(maxsize=8)
 slots = threading.BoundedSemaphore(8)
@@ -93,6 +96,15 @@ class Handler(BaseHTTPRequestHandler):
         return self.reply(202,record)
 
     def do_GET(self):
+        try:
+            url = urlsplit(self.path)
+            match = re.fullmatch(r"/captures/([0-9a-f-]{36})/(timeline|frames)", url.path)
+            if match:
+                return self.reply(200, read_page(ROOT, match[1], match[2], url.query))
+        except FileNotFoundError:
+            return self.reply(404, {"error": "capture view not found"})
+        except (ValueError, KeyError, OSError):
+            return self.reply(400, {"error": "invalid query or unavailable capture view"})
         if self.path == "/health":
             return self.reply(200,{"status":"ok"})
         if self.path == "/metrics":

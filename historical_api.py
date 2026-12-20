@@ -5,6 +5,8 @@ from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit, parse_qs
 from historical import query
+from decimal import Decimal, InvalidOperation
+from processor.grafana_views import view
 ROOT=Path("/data")
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -20,7 +22,22 @@ class Handler(BaseHTTPRequestHandler):
                         continue
                     r=json.loads(p.read_text())
                     if r.get("status")=="complete" and (ROOT/"output"/(p.stem+".seconds.jsonl")).exists():
-                        result.append({"capture_id":p.stem})
+                        summary = r.get("summary", {})
+                        try:
+                            first = int(Decimal(summary["first_epoch"]) * 1000)
+                            end = int(Decimal(summary["last_epoch"]) * 1000) + 1000
+                        except (KeyError, TypeError, ValueError, InvalidOperation, OverflowError):
+                            first = end = None
+                        result.append({"capture_id":p.stem, "first_ms":first, "end_ms":end})
+            elif url.path in ("/explorer/overview", "/explorer/seconds", "/explorer/point",
+                              "/explorer/frames", "/explorer/http"):
+                required = {"capture_id", "from_ms", "to_ms", "point_ms"}
+                args = parse_qs(url.query, keep_blank_values=True, strict_parsing=True, max_num_fields=4)
+                if set(args) != required or any(len(v) != 1 for v in args.values()):
+                    raise ValueError("Invalid explorer query")
+                result = [] if not args["capture_id"][0] else view(
+                    ROOT, args["capture_id"][0], url.path.rsplit("/", 1)[1],
+                    args["from_ms"][0], args["to_ms"][0], args["point_ms"][0])
             elif url.path in ("/seconds","/tcp","/http"):
                 result=query(ROOT,args["capture_id"][0],url.path[1:],
                     args.get("start",["-62135596800"])[0],args.get("end",["253402300800"])[0])

@@ -3,3 +3,7 @@
 !Dockerfile.historical
 !historical.py
 !historical_api.py
+!processor/
+!processor/__init__.py
+!processor/explorer.py
+!processor/grafana_views.py

@@ -3,5 +3,8 @@ RUN pip install --no-cache-dir duckdb==1.4.4
 WORKDIR /app
 COPY historical.py /app/historical.py
 COPY historical_api.py /app/historical_api.py
+COPY processor/__init__.py /app/processor/__init__.py
+COPY processor/explorer.py /app/processor/explorer.py
+COPY processor/grafana_views.py /app/processor/grafana_views.py
 USER 10001
 CMD ["python", "/app/historical_api.py"]
