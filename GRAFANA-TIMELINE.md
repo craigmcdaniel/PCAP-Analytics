@@ -21,8 +21,8 @@ The dashboard exposes normalized metadata only.
 
 ## Services and provisioning
 
-The dashboard is in `grafana/dashboards/osiris-timeline.json`. The existing
-file provisioner loads it alongside the other dashboards. Rebuild the
+The dashboard is in `grafana/osiris-dashboards/osiris-timeline.json`. The
+OSIRIS file provisioner loads it into its own `osiris` folder. Rebuild the
 historical image from `Dockerfile.historical` to add the explorer routes.
 The processor image also needs the updated processor sources for Explorer
 routes. Both services must use the same data root. The historical service
