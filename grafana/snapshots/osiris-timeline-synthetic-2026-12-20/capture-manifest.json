@@ -1,0 +1,11 @@
+{
+  "id": "00000000-0000-4000-8000-000000000001",
+  "status": "complete",
+  "sha256": "500c4643b5e766e7630d15d130ce3db5e03cfd79f3f6858f87e8c2b555c8972b",
+  "summary": {
+    "first_epoch": "1797770150",
+    "last_epoch": "1797770449"
+  },
+  "synthetic": true,
+  "label": "OSIRIS Grafana preview"
+}

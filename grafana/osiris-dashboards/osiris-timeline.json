@@ -24,6 +24,7 @@
         "name": "point_ms",
         "label": "Selected epoch ms",
         "type": "textbox",
+        "hide": 2,
         "query": "0",
         "current": {
           "text": "0",

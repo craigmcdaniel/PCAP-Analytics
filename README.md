@@ -70,6 +70,8 @@ A separate frame-evidence view supports inherited capture and time filters. In a
 
 Grafana and Prometheus monitor processor availability, ingestion jobs, processing time, throughput and protocol distribution independently of the investigative interface.
 
+A synthetic OSIRIS investigation-timeline review bundle is preserved under `grafana/snapshots/osiris-timeline-synthetic-2026-12-20/`. It includes the rendered view, dashboard definition and normalized panel rows. The bundle contains no raw PCAP and is not a Grafana-native snapshot export. Folder-backed loading is a follow-up capability.
+
 ![Grafana processor operations](docs/screenshots/02-grafana-operations.png)
 
 ## Runtime lifecycle

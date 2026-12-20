@@ -1,0 +1,484 @@
+{
+  "uid": "osiris-timeline",
+  "title": "OSIRIS Investigation Timeline",
+  "schemaVersion": 39,
+  "timezone": "utc",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "refresh": "",
+  "templating": {
+    "list": [
+      {
+        "name": "capture",
+        "label": "Capture ID",
+        "type": "textbox",
+        "query": "",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      },
+      {
+        "name": "point_ms",
+        "label": "Selected epoch ms",
+        "type": "textbox",
+        "hide": 2,
+        "query": "0",
+        "current": {
+          "text": "0",
+          "value": "0"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Using the timeline",
+      "type": "text",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 4
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "Select a completed capture below to open its time window. Use the time picker to narrow the window, then click a point in either chart to inspect that second. The overview groups long windows into up to 500 buckets. Each point selects the first occupied second in its bucket. Tables show normalized metadata only."
+      }
+    },
+    {
+      "id": 2,
+      "title": "Completed captures · select a capture",
+      "type": "table",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "thoth-history"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 16,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "thoth-history"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "url_options": {"method": "GET"},
+          "format": "table",
+          "url": "http://historical:9191/captures",
+          "columns": [
+            {
+              "selector": "capture_id",
+              "text": "Capture",
+              "type": "string"
+            },
+            {
+              "selector": "first_ms",
+              "text": "first_ms",
+              "type": "number"
+            },
+            {
+              "selector": "end_ms",
+              "text": "end_ms",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Capture"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open capture window",
+                    "url": "/d/osiris-timeline/osiris-timeline?var-capture=${__value.raw}&var-point_ms=0&from=${__data.fields[\"first_ms\"]}&to=${__data.fields[\"end_ms\"]}",
+                    "targetBlank": false,
+                    "oneClick": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {}
+    },
+    {
+      "id": 3,
+      "title": "Selected UTC second",
+      "type": "stat",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "thoth-history"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 4,
+        "w": 8,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "thoth-history"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "url_options": {"method": "GET"},
+          "format": "table",
+          "url": "http://historical:9191/explorer/point?capture_id=${capture:percentencode}&from_ms=${__from}&to_ms=${__to}&point_ms=${point_ms:raw}",
+          "columns": [
+            {
+              "selector": "point_ms",
+              "text": "Selected second",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "dateTimeAsIso"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Traffic overview · click to select",
+      "type": "timeseries",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "thoth-history"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "thoth-history"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "url_options": {"method": "GET"},
+          "format": "timeseries",
+          "url": "http://historical:9191/explorer/overview?capture_id=${capture:percentencode}&from_ms=${__from}&to_ms=${__to}&point_ms=${point_ms:raw}",
+          "columns": [
+            {
+              "selector": "bucket_epoch",
+              "text": "Time",
+              "type": "timestamp_epoch_s"
+            },
+            {
+              "selector": "packets",
+              "text": "Packets",
+              "type": "number"
+            },
+            {
+              "selector": "frame_bytes",
+              "text": "Frame bytes",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "links": [
+            {
+              "title": "Inspect this second",
+              "url": "/d/osiris-timeline/osiris-timeline?var-capture=${capture:percentencode}&var-point_ms=${__value.time}&from=${__from}&to=${__to}",
+              "targetBlank": false,
+              "oneClick": true
+            }
+          ]
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Packets"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Frame bytes"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "tooltip": {
+          "mode": "single"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "Seconds around selection · click to select",
+      "type": "timeseries",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "thoth-history"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "thoth-history"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "url_options": {"method": "GET"},
+          "format": "timeseries",
+          "url": "http://historical:9191/explorer/seconds?capture_id=${capture:percentencode}&from_ms=${__from}&to_ms=${__to}&point_ms=${point_ms:raw}",
+          "columns": [
+            {
+              "selector": "bucket_epoch",
+              "text": "Time",
+              "type": "timestamp_epoch_s"
+            },
+            {
+              "selector": "packets",
+              "text": "Packets",
+              "type": "number"
+            },
+            {
+              "selector": "frame_bytes",
+              "text": "Frame bytes",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "links": [
+            {
+              "title": "Inspect this second",
+              "url": "/d/osiris-timeline/osiris-timeline?var-capture=${capture:percentencode}&var-point_ms=${__value.time}&from=${__from}&to=${__to}",
+              "targetBlank": false,
+              "oneClick": true
+            }
+          ]
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Packets"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Frame bytes"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "tooltip": {
+          "mode": "single"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "HTTP transactions touching selected second",
+      "type": "table",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "thoth-history"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 27,
+        "w": 24,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "thoth-history"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "url_options": {"method": "GET"},
+          "format": "table",
+          "url": "http://historical:9191/explorer/http?capture_id=${capture:percentencode}&from_ms=${__from}&to_ms=${__to}&point_ms=${point_ms:raw}",
+          "columns": [
+            {
+              "selector": "request_frame",
+              "text": "Request frame",
+              "type": "number"
+            },
+            {
+              "selector": "response_frame",
+              "text": "Response frame",
+              "type": "number"
+            },
+            {
+              "selector": "method",
+              "text": "Method",
+              "type": "string"
+            },
+            {
+              "selector": "response_code",
+              "text": "Status",
+              "type": "number"
+            },
+            {
+              "selector": "latency_seconds",
+              "text": "Latency (s)",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 7,
+      "title": "Frame metadata in selected second · up to 500",
+      "type": "table",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "thoth-history"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 34,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "thoth-history"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "url_options": {"method": "GET"},
+          "format": "table",
+          "url": "http://historical:9191/explorer/frames?capture_id=${capture:percentencode}&from_ms=${__from}&to_ms=${__to}&point_ms=${point_ms:raw}",
+          "columns": [
+            {
+              "selector": "frame",
+              "text": "Frame",
+              "type": "number"
+            },
+            {
+              "selector": "epoch",
+              "text": "Epoch",
+              "type": "string"
+            },
+            {
+              "selector": "length",
+              "text": "Length",
+              "type": "number"
+            },
+            {
+              "selector": "protocol",
+              "text": "Protocol",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    }
+  ]
+}
