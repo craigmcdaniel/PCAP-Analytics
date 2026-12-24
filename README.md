@@ -22,6 +22,16 @@ OSIRIS explores that proposition through containerized processing, destination-i
 
 The infrastructure should be disposable. The evidence should not be.
 
+### Barely Sufficient Observability
+
+OSIRIS is built around the principle of barely sufficient observability. Collect the minimum evidence necessary to answer a specific question, process it on demand, and increase the depth of analysis only when the evidence warrants it.
+
+Paired with Serenity, OSIRIS provides a reproducible path from captured traffic to an interpretable report, with the ability to drill down to individual packets.
+
+For targeted investigations, this approach reduces the need for continuous SIEM ingestion, indexing, and retention. Infrastructure can run for as long as the investigation requires. Analysis remains limited to the evidence captured.
+
+**Capture enough. Analyze what matters. Dig deeper when warranted.**
+
 OSIRIS transforms offline packet captures into structured, correlated analytical datasets. Explore activity at capture, second, HTTP transaction and frame resolution, then return to Wireshark to examine the original evidence. The analytical engine is independent of its visualization and storage consumers. Raw captures stay local.
 
 Deterministic exports, repeatable indexing and original frame provenance have been empirically validated. Startup and shutdown in seconds, portable deployment and complete investigation restoration are design goals awaiting lifecycle benchmarks.
